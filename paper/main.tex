@@ -1,0 +1,2007 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,hmargin=31mm,vmargin=30mm]{geometry}
+\usepackage{booktabs,tabularx,graphicx}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+\hypersetup{pdftitle={Reflection, folding, and moment fibers in heterogeneous multireference alignment},
+  pdfauthor={Pengbiao Xu}, pdfsubject={Invariant tensors and heterogeneous orbit recovery}}
+\newenvironment{verifnote}
+  {\par\smallskip\begingroup\small\raggedright\noindent\textit{Verification.}\enspace}
+  {\par\endgroup\smallskip}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\title[Moment fibers in heterogeneous multireference alignment]
+  {Reflection, folding, and moment fibers\\
+   in heterogeneous multireference alignment}
+\author{Pengbiao Xu}
+\address{EPFL, Lausanne, Switzerland}
+\email{pengbiao.xu@epfl.ch}
+\subjclass[2020]{Primary 62F10, 14Q15; Secondary 13A50, 94A12, 68V20}
+\keywords{Multireference alignment, invariant tensors, heterogeneous orbit recovery,
+  moment matrices, generic fibers}
+\date{}
+
+\begin{document}
+\begin{abstract}
+We study the fibers of moment maps for heterogeneous signals on a circle.
+For three signals with two harmonics and unknown weights, the generic
+rank through order four on the rotation quotient is 14 under $SO(2)$ and
+12 under $O(2)$. We parametrize the generic $O(2)$ fiber and exhibit
+a closed rectangle of inequivalent mixtures with the same moments. With three harmonics
+the ranks are 20 and 19, respectively, and persist under sampling at every
+length $L\ge13$. On the full discrete signal space, for $L\ge5$ and
+$K\ge2$, a fourth-order power Gram bound forces positive-dimensional
+fibers at exactly four pairs with at least as many invariant coordinates
+as parameters. At $(5,3)$ the regular fiber dimensions under cyclic averaging,
+dihedral averaging, and folding are $0,1,4$. Fifth-order dihedral data
+separate the components by their means, and one measured quartic scalar
+resolves the remaining orbit choices. At odd lengths folding preserves
+every cubic dihedral invariant tensor from $L=7$ and every quartic one
+from $L=11$. The quartic nullities at lengths $5,7,9$ are $5,5,2$.
+In the respective injective ranges the full and folded moment fibers
+coincide for every mixture size. For even $L\ge6$ and $K\ge2$ we
+construct positive full-spectrum pairs of mixtures that first differ at
+order $2K+1$. The minimal real field of definition in the four-coordinate
+swap model is $\QQ(\cos(\pi/K))$.
+At odd multiples of fifteen we give rational pairs whose first discrepancy
+survives folding in order five. With unknown weights, the sharp order on a
+known reflection-odd line is $4K-2$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Consider a generic mixture of three real signals, each sampled on a circle at
+five equally spaced sites. Each observation has an unknown cyclic shift.
+If the observation may also have been reflected, the number of linearly independent
+moment coordinates through order four drops from 25 to 19. Both counts
+exceed the 17 parameters of the mixture. The cyclic moments
+give a locally discrete fiber while dihedral moments admit a one-dimensional
+family of nearby mixtures. The weights vary along this family. At order
+five the component means and the invariants of each component through
+order three can be recovered separately. A single scalar already present
+in the fourth moment then selects the three component orbits.
+
+This example poses two questions. Which polynomial relations among
+observed moments account for the excess fiber dimension? How much of a
+dihedral moment survives a further linear observation of the signal? For
+the first question we use a moment matrix with one row for each quadratic
+Fourier power, together with rows for the constant, the zero-frequency
+coefficient, and its square. Its rank is bounded by the number of mixture
+components. For the second question the relevant map is linear on the
+whole space of invariant symmetric tensors. Its injectivity at a given
+order gives identical fibers for the full and projected measurements at
+that order, even when the two mixtures under comparison contain different
+numbers of components.
+
+\subsection{Statistical setting}
+A planar rotation, a shift or reflection of a sampled circle, and a
+one-dimensional fold give multireference alignment (MRA) models. We
+use them as analytical prototypes for heterogeneous cryo-electron
+microscopy (cryo-EM) at low signal-to-noise ratio. The common feature is the choice of
+a conformation and a pose before each noisy observation. In the ideal
+single-particle imaging model a density $f_i$ on $\RR^3$ is rotated by
+$H\in SO(3)$ and projected onto a plane. Its noiseless image is
+\[
+  I(u,v)=\int_{\RR} f_i\bigl(H^{-1}(u,v,t)\bigr)\,dt .
+\]
+By the Fourier slice theorem, $\widehat I(\xi,\eta)
+=\widehat f_i(H^{-1}(\xi,\eta,0))$, the restriction of $\widehat f_i$
+to the central plane with the given orientation. Three progressively richer
+cryo-EM regimes connect these models to three-dimensional imaging:
+\begin{enumerate}
+\item[(i)] \emph{All-resolution chiral $D_L$ oligomers}: Proposition~\ref{prop:chiral-tomographic}
+shows that all dihedral moment equalities and Jacobian rank upper bounds
+established below transfer directly to three-dimensional tomographic
+projections of non-planar, chiral $D_L$-scaffolded oligomers under arbitrary
+class- and pose-independent linear detector operators, at any resolution.
+\item[(ii)] \emph{Low-resolution asymmetric ($C_1$) densities}: Proposition~\ref{prop:so3-quadrupole}
+and Remark~\ref{rem:so3-multishell} show that when an arbitrary $C_1$ density is
+truncated to a single low-resolution spherical-harmonic shell ($\ell\le2$, or
+$\ell\le3$ under tomographic $O(3)$ inversion symmetry), the same power-Gram
+mechanism forces fourth-order defects already at $K=2$, modeling both
+low-SNR small or flexible particles whose high-resolution shells are
+noise-dominated and low-resolution multi-class \emph{ab initio} initialization.
+\item[(iii)] \emph{Multi-shell $C_1$ volumes}: Remark~\ref{rem:so3-multishell}
+also notes that once two radial shells are resolved, cross-shell invariants
+rapidly outnumber the power-Gram constraints, contrasting with the
+all-resolution persistence in~(i).
+\end{enumerate}
+The circular reflection and discrete dihedral models serve as the minimal
+analytical laboratories isolating the reflection and power-Gram mechanisms
+behind~(i) and~(ii), whereas the discrete one-dimensional projection below sums
+pairs of sites on a circle and has its own kernel and invariant tensor space.
+
+The order of the first distinguishing moment has a statistical
+interpretation even for two fixed alternatives. Suppose the noiseless
+observations have bounded norm and the measurement noise is independent
+with law $\mathcal N(0,\sigma^2 I)$. If the noiseless laws have the same
+moments through order $d-1$, the relative entropy between the two noisy
+one-sample laws is $O(\sigma^{-2d})$ as $\sigma\to\infty$
+\cite{BandeiraEtAl2023}. Relative entropy adds over
+independent samples. Pinsker's inequality therefore gives the necessary
+scale $N_{\mathrm{obs}}\gtrsim\sigma^{2d}$ for a test with both error
+probabilities bounded by $1/4$. A nonzero order-$d$ moment difference
+gives the same exponent for this two-point problem. Project onto a
+direction with a nonzero degree-$d$ difference and use the degree-$d$ statistic
+$\sigma^d\operatorname{He}_d(Y/\sigma)$ of the scalar observation
+$Y$ along this unit direction. Here $\operatorname{He}_d$ is the
+probabilists' Hermite polynomial. Conditional on the noiseless scalar
+$y$, the statistic has mean $y^d$. Its variance is $O(\sigma^{2d})$ for
+bounded signals. Comparing its sample mean to the midpoint between the
+two population moments gives the stated scale by Chebyshev's inequality.
+The constants depend on the pair, including its moment separation. The
+ranks and orders computed here pertain to the circular models and, via
+Propositions~\ref{prop:chiral-tomographic} and~\ref{prop:so3-quadrupole},
+their three-dimensional tomographic counterparts.
+
+\subsection{Prior work}
+Boumal, Bendory, Lederman, and Singer used averaged low-order invariants
+to estimate heterogeneous cyclic signals and their mixing proportions
+\cite{BoumalEtAl2018}. Bandeira et al.\ formulated heterogeneous orbit
+recovery and related the dimension of the invariant image to generic
+list recovery~\cite{BandeiraEtAl2023}. For a single dihedral signal a
+nonuniform pose distribution can already encode orbit information in the
+second moment~\cite{BendoryEtAl2022}. We use the uniform distribution on
+poses throughout.
+
+Edidin and Katz studied the reflection-invariant bispectrum of a single
+signal~\cite{EdidinKatz2026}. Their Example~4.5 gives two length-five
+real orbits with full spectrum and the same cubic data. Theorem~2.6 of their arXiv version~4 is stated for the standard dihedral representation without
+a lower bound on length. At length five the cubic phase equations admit
+two real orbits on an open dense set. We give the calculation in the proof
+of Theorem~\ref{thm:five-global}. It accounts for the binary choice that
+remains for each component after demixing.
+
+For the odd-length fold, Balanov, Katz, Bendory, and Edidin recover a
+single signal from its first three projected moments at odd lengths
+$L\ge7$, under their nonvanishing and phase hypotheses
+\cite{BalanovEtAl2026}. Weicht and Wein study dihedral recovery and a
+different, even-length projection. Their projection removes the alternating
+Fourier mode~\cite{WeichtWein2026}. In the continuous setting, Balanov,
+Bendory, and Edidin prove that for tomographic projections from $\RR^n$ to
+$\RR^m$ under Haar-uniform $SO(n)$ rotations, the $d$-th projected moment
+determines the full $d$-th $SO(n)$-invariant moment tensor whenever
+$d\le m$~\cite{BalanovBendoryEdidin2026}. These works either ask whether
+measured moments determine a single orbit or treat continuous tomographic
+projections with $d\le m$. Our odd-length result asks whether one can
+recover each entire homogeneous $D_L$-invariant tensor from a
+one-dimensional discrete fold at orders $d=3,4$, yielding sharp length
+thresholds $L\ge7$ and $L\ge11$ and explicit small-length kernels.
+The resulting linear inverse also acts on mixtures with coincident
+component means.
+
+For exceptional fibers, two classical mechanisms are relevant. Regular
+polygons integrate low-degree trigonometric polynomials exactly, and
+affine images of polygons occur in ellipsoidal and rational designs
+\cite{Huck2009,MatsumuraSawa2025,MisawaEtAl2026}. Finite-atomic moment
+matching also gives lower bounds for estimation in Gaussian mixtures
+\cite{WuYang2020}. In our half-turn examples the group average hides
+one further degree even after the coefficient moments of the two
+polygons have begun to differ.
+
+\subsection{Results and verification}
+Table~\ref{tab:main-results} distinguishes rank statements on a generic
+locus from equality of the moments of specified pairs. For the two-harmonic
+circle model, Theorem~\ref{thm:two-harmonic-rank} gives the rank for
+every mixture size and for either weight model, and
+Proposition~\ref{prop:so3-quadrupole} gives the analogous formula for
+three-dimensional single-shell densities with $\ell\le2$. For three harmonics the
+rank persists on a bandlimited subspace at every length $L\ge13$.
+The full discrete signal space has a separate classification.
+Theorem~\ref{thm:gram-four} determines exactly when the quadratic-power
+moment matrix alone forces a defect despite a sufficient number of linear
+observations. Other sources of algebraic dependence remain possible.
+
+\begin{table}[tb]
+\caption{Moment fibers in the circular and three-dimensional single-shell
+models. Unless noted otherwise, rows use unknown weights and refer to the map
+through order four.}\label{tab:main-results}
+\small\centering
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.33\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Model & Conclusion\\
+\midrule
+Two harmonics, three signals
+ & On the rotation slice the fiber dimensions are $0$ for $SO(2)$ and
+   $2$ for $O(2)$. One real $O(2)$ fiber contains a closed rectangle.\\
+\addlinespace
+Three harmonics, three signals
+ & The $C_L,D_L$ ranks are $20,19$ on the bandlimited space for $L\ge13$.
+   The $D_{12}$ rank is $20$.\\
+\addlinespace
+Three-dimensional single shell, $\ell\le2$
+ & Under $SO(3)$ and $O(3)$, the generic ranks are $6,12,15,17,18$
+   (unknown weights) and $6,11,14,17,18$ (fixed weights), forcing fibers
+   already at $K=2$.\\
+\addlinespace
+Full discrete dihedral action
+ & With at least as many coordinates as parameters, the Gram bound forces
+   a defect at $(L,K)=(5,3),(6,4),(7,4),(8,5)$, of ranks $16,25,30,42$.\\
+\addlinespace
+Five sites, three signals
+ & The cyclic, dihedral, and folded fibers have dimensions $0,1,4$.
+   The least generic global recovery order for $D_5$ is five.\\
+\addlinespace
+Odd folded signals
+ & Homogeneous tensors are preserved from $L=7$ at order three and
+   from $L=11$ at order four. The quartic nullities at $L=5,7,9$
+   are $5,5,2$.\\
+\addlinespace
+Positive full-spectrum pairs
+ & Equal-weight half-turn pairs at even $L\ge6$ agree through $2K$.
+   Two-component rational pairs at odd multiples of 15 agree through
+   order four. Unknown weights give a worst-case lower bound of $4K-2$.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The Lean~4 formalization is organized into three libraries, described
+in Section~\ref{sec:verification}. Verification notes identify the source
+file and declaration for each machine-checked assertion. For finite calculations we specify
+the coordinates and the arithmetic certificate. A nonzero minor at a
+single point proves a generic lower bound. Each claimed rank also
+requires an upper bound. We prove the passage from these rank statements
+to real local fiber dimensions in Proposition~\ref{prop:fiber-dimension}.
+
+\section{Models, moment maps, and invariant coordinates}\label{sec:models}
+
+\subsection{Signals and observations}
+For a positive integer $L$, index the coordinates of $x\in\RR^L$ by
+$\ZZ/L\ZZ$. Set $(Sx)_a=x_{a-1}$ and $(Rx)_a=x_{-a}$.
+We write $C_L=\langle S\rangle$ and use $D_L$ for the dihedral group of
+order $2L$ acting by $S^\ell$ and $R S^\ell$, $0\le\ell<L$.
+Our discrete Fourier transform is
+\[
+  \widehat x_k=\sum_{a=0}^{L-1}x_a e^{-2\pi i ka/L}.
+\]
+Write $s=\widehat x_0$ for the DC coefficient and
+$z_k=\widehat x_k$ for positive frequencies. Thus $s/L$ is the sample
+mean and $\widehat x_{-k}=\overline{\widehat x_k}$. At even lengths the
+Nyquist coefficient $\widehat x_{L/2}$ is real. A signal has full
+spectrum if all its DFT coefficients are nonzero.
+
+For circle actions the signal is a real trigonometric polynomial
+\[
+  f(\theta)=s+\sum_{k=1}^{M}
+      \bigl(z_ke^{ik\theta}+\overline z_k e^{-ik\theta}\bigr).
+\]
+We use the rotation convention $f(\theta)\mapsto f(\theta+\alpha)$ and
+the reflection $f(\theta)\mapsto f(-\theta)$. The model contains one
+complex coefficient per positive harmonic. Sampling at $2\pi a/L$ gives
+the subspace $V_{M,L}\subseteq\RR^L$. When $L>2M$ the DFT of the sample
+is $L$ times the vector of Fourier series coefficients on these modes.
+Results on $V_{M,L}$ will use the series coefficients.
+
+A mixture consists of signals $X=(x_1,\ldots,x_K)$ and probabilities
+$w_i>0$ with $\sum_i w_i=1$. Draw $i$ with law $w$, then draw a group
+element $g$ independently according to Haar probability (uniform for
+finite groups). For $G=C_L,D_L,SO(2),O(2)$ the noiseless observation is
+$gx_i$. Two mixtures represent the same collection of weighted orbits if
+some permutation matches their weights and, for each matched pair, a group
+element carries one signal to the other. We work with ordered parameters
+for differentiation.
+
+For odd $L=2q+1$ the projected MRA (pMRA) observation is $Y=\Pi_L S^\ell x_i$
+with $\ell$ uniform, where
+\[
+   (\Pi_L x)_a=x_a+x_{-a},\qquad 1\le a\le q.
+\]
+Site zero is omitted. For the even-length capacity comparison we use
+$(\Pi_L^{\rm even}x)_a=x_a+x_{-1-a}$, $0\le a<L/2$.
+These definitions agree with the respective one-signal models
+in~\cite{BalanovEtAl2026,WeichtWein2026}.
+
+\subsection{Raw moments and their coordinates}
+For the full observation define
+\begin{equation}\label{eq:moment-map}
+ M_j^G(X,w)=\sum_{i=1}^K w_i\int_G (g x_i)^{\otimes j}\,dg,\qquad
+ \Phi_{\le d}^G=(M_1^G,\ldots,M_d^G).
+\end{equation}
+Zeroth order is the constant mass one. For the folded observation take
+$M_j^\Pi=\mathbb E Y^{\otimes j}$. Since $\Pi_L R=\Pi_L$, the two
+cosets $C_L$ and $R C_L$ give the same projected terms, and
+\begin{equation}\label{eq:pushforward-intro}
+ M_j^\Pi=\Pi_L^{\otimes j} M_j^{D_L}.
+\end{equation}
+On symmetric $D_L$-invariant tensors we denote this linear map by
+$A_{L,j}$. Each component retains its own DC value in all raw moments.
+The analogous single-signal pushforward identity for the even-length fold
+appears in~\cite[Lemma~3.4]{WeichtWein2026} and extends linearly to
+mixtures.
+
+If $p$ is a homogeneous invariant polynomial of degree $j$, write
+$p(x)=\langle B,x^{\otimes j}\rangle$ with $B$ symmetric. Contracting
+\eqref{eq:moment-map} against $B$ gives $\sum_i w_i p(x_i)$. Conversely,
+a linear functional of $M_j^G$ is the mixture average of the polynomial
+obtained by averaging that functional over the group. Linear coordinates
+for the invariant polynomials therefore give linear coordinates for the
+moment. In the full discrete models the sum of the distinct monomials
+in a site-index orbit is one such coordinate. The sums have disjoint
+supports, and an invariant polynomial has constant coefficients on each
+orbit. The measured tensor entry at an orbit representative equals the
+mixture average of the orbit sum divided by the orbit cardinality.
+
+In Fourier coordinates a word $(k_1,\ldots,k_j)$ represents the product
+of its coefficients, including $z_0=s$ and $z_{-k}=\overline z_k$.
+The circle average retains the words with $\sum_a k_a=0$.
+The cyclic average retains those with $\sum_a k_a=0\bmod L$.
+Complex conjugation negates every index. The real and imaginary parts
+of one word from each conjugate pair give rotation-invariant real
+coordinates, with only the real part needed for a self-conjugate word.
+Reflection replaces a surviving word by its real part.
+
+\subsection{Ranks and real level sets}
+The full discrete parameter dimension is $n=KL$ at fixed weights and
+$n=K(L+1)-1$ with free weights. In the continuous models, on the open
+set $z_{1,i}\ne0$ choose the unique rotation of each signal for which
+$z_{1,i}$ is positive real. On this slice the dimensions are $2MK$ and
+$2MK+K-1$, respectively. Before taking the slice they are larger by
+$K$. The residual reflections and permutations are finite. In a
+finite-group model the same choice of absolute phases is a restriction
+of the signal space whenever the measured moments depend on them.
+
+For a given model and order let $N_{\rm inv}$ count the linearly
+independent coordinates, omitting the constant. Write $r$ for the
+maximum Jacobian rank in the chosen real coordinates. The moment map is
+polynomial after eliminating $w_K=1-\sum_{i<K}w_i$, also in real
+Fourier coordinates on the slice. The nonvanishing of a maximal minor
+therefore defines a Zariski open set of rank $r$. A nonzero real
+polynomial cannot vanish on a Euclidean open set, so maximal rank holds
+on a dense open part of every open physical domain in the chart.
+We call $N_{\rm inv}\ge n$ and $r<n$ a \emph{genuine defect}.
+The shortfall $\min(n,N_{\rm inv})-r$, the left nullity $N_{\rm inv}-r$,
+and the fiber dimension $n-r$ record different information.
+
+\begin{proposition}[Real regular fibers]\label{prop:fiber-dimension}
+Let $F$ be one of the moment maps on an open parameter chart of dimension
+$n$, and let $x$ attain its maximum rank $r$. Near $x$, the level set
+$F^{-1}(F(x))$ is a smooth real manifold of dimension $n-r$. This
+dimension passes to the quotient by residual finite symmetries at
+points with trivial stabilizer.
+\end{proposition}
+\begin{proof}
+For $r=0$ the derivative vanishes on a ball about $x$, so $F$ is
+constant there. Otherwise reorder inputs and outputs so that the first
+$r$ rows and columns of $DF(x)$ form an invertible submatrix. The map
+\[
+ u\longmapsto \big(F_1(u),\ldots,F_r(u),u_{r+1},\ldots,u_n\big)
+\]
+has invertible derivative at $x$. By the inverse function theorem it
+is a smooth coordinate chart near $x$. Shrink its image to an open
+product $B\times C$, writing the coordinates as $(b,c)$. In this chart
+$F=(b,H(b,c))$. The first $r$ rows of its derivative are $(I_r,0)$.
+Since its rank is at most $r$ throughout, every derivative of $H$ in a
+$c$ direction vanishes. Choose $C$ to be a ball. Integrating along a
+segment at fixed $b$ shows that $H$ depends only on $b$. The level set
+is thus $\{b(x)\}\times C$. All neighborhoods may be taken inside the
+open positivity conditions. For a finite group acting freely at $x$, the points $gx$ are distinct.
+Choose pairwise disjoint neighborhoods $U_g$ of them.
+Then $\bigcap_g g^{-1}U_g$ is a neighborhood of $x$ disjoint from each
+of its nonidentity translates. Its projection to the quotient is a
+local chart, which gives the final assertion.
+\end{proof}
+
+\subsection{Three-dimensional tomographic transfer}
+Although our rank and construction theorems are stated for circular
+signals, they apply directly to three-dimensional tomographic projections
+of non-planar, chiral macromolecular scaffolds with dihedral symmetry.
+
+\begin{proposition}[Tomographic transfer for three-dimensional dihedral oligomers]
+\label{prop:chiral-tomographic}
+Fix $L\ge3$ and embed $D_L$ faithfully into $SO(3)$ by letting $Q_S$ be
+rotation by $2\pi/L$ about the $z$-axis and $Q_R=\operatorname{diag}(1,-1,-1)$
+be the half-turn about the $x$-axis. Let $\Psi_0\in L^1(\RR^3)$ satisfy
+$\Psi_0(Q_R^{-1}v)=\Psi_0(v)$---for instance,
+$\Psi_0(v)=\psi(v)+\psi(Q_R^{-1}v)$ for an arbitrary non-planar, chiral
+subunit density $\psi\in L^1(\RR^3)$---and set
+$f_x(v)=\sum_{a\in\ZZ/L\ZZ} x_a \Psi_0(Q_{S^a}^{-1}v)$ for $x\in\RR^L$.
+Given a mixture $(X,w)$, draw component $i$ with law $w$, an independent
+Haar-uniform rotation $H\in SO(3)$, and an independent nuisance parameter
+$\eta$, and observe $Y=A_{H,\eta}(x_i)+\epsilon$, where
+$A_{H,\eta}(x)=B_\eta\mathcal P_H(f_x)$ combines the tomographic integral
+$(\mathcal P_H f)(u,v)=\int_{\RR}f(H^{-1}(u,v,t))\,dt$ with any linear
+detector operator $B_\eta$ (such as an isotropic or astigmatic contrast
+transfer function, detector translation, sampling, or masking) and
+$\epsilon$ is independent zero-mean noise with finite moments through
+order $d$. Assume all clean image moments through order $d$ are finite.
+Then for every $1\le j\le d$,
+\begin{equation}\label{eq:tomographic-transfer}
+ \mathbb E\bigl[(A_{H,\eta}(x_i))^{\otimes j}\bigr]
+ =\mathbb E_\eta\int_{SO(3)} A_{H,\eta}^{\otimes j}\, M_j^{D_L}(X,w)\, dH .
+\end{equation}
+Consequently:
+\begin{enumerate}
+\item Any two mixtures with equal $D_L$ moments through order $d$ induce
+identical noisy image-moment tensors through order $d$.
+\item On any smooth parameter chart, the Jacobian rank of the tomographic
+moment map through order $d$ is bounded above by the corresponding $D_L$
+Jacobian rank, so every $D_L$ rank defect and lower bound on local fiber
+dimension persists after three-dimensional tomographic projection.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Since $Q_R Q_S Q_R=Q_S^{-1}$ and $\Psi_0\circ Q_R^{-1}=\Psi_0$, the
+embedding $g\mapsto Q_g\in SO(3)$ gives $f_{gx}(v)=f_x(Q_g^{-1}v)$ for
+every $g\in D_L$. Because $\mathcal P_H(f\circ Q_g^{-1})=\mathcal P_{H Q_g}(f)$
+and $B_\eta$ is linear on the detector plane, we have
+$A_{H,\eta}(gx)=A_{H Q_g,\eta}(x)$. By right invariance of normalized
+Haar measure on $SO(3)$, for each $i$, $\eta$, and $g\in D_L$,
+\[
+ \int_{SO(3)} (A_{H,\eta} x_i)^{\otimes j}\,dH
+ =\int_{SO(3)} (A_{H Q_g,\eta} x_i)^{\otimes j}\,dH
+ =\int_{SO(3)} A_{H,\eta}^{\otimes j}(g x_i)^{\otimes j}\,dH .
+\]
+Averaging over $g\in D_L$, weighting by $w_i$, and taking expectation over
+$\eta$ yields~\eqref{eq:tomographic-transfer}. Expanding
+$(A_{H,\eta}(x_i)+\epsilon)^{\otimes j}$ factors each cross term into a
+clean image moment of degree at most $j$ and a common noise moment, proving
+(1). Finally, since the right-hand side of~\eqref{eq:tomographic-transfer}
+is a fixed linear image of $M_j^{D_L}(X,w)$, the chain rule gives (2).
+\end{proof}
+
+\section{Fourth-order fibers for circle actions and bandlimited samples}
+\label{sec:circle}
+
+\subsection{Two harmonics}
+For a signal with Fourier coefficients $(s,z_1,z_2)$ put
+\[
+ P=|z_1|^2,\qquad Q=|z_2|^2,\qquad U=z_1^2\overline{z_2},
+ \qquad C=\operatorname{Re}U .
+\]
+Pairing opposite frequencies in a zero-sum monomial leaves a power of $U$
+or $\overline U$, apart from factors of $s$. Reflection exchanges $U$ and
+$\overline U$. Their sum and product are $2C$ and $P^2Q$, so the real
+$O(2)$-invariant ring is generated by $s,P,Q,C$, of degrees $1,2,2,3$.
+These generators are algebraically independent. Indeed, every point with
+$P,Q>0$ and $C^2<P^2Q$ has a representative on the rotation slice
+\begin{equation}\label{eq:two-harmonic-lift}
+ z_1=\sqrt P,\qquad z_2=C/P+i\sqrt{Q-(C/P)^2}.
+\end{equation}
+Reflection interchanges the two signs of the square root.
+
+\begin{theorem}[Two-harmonic rank]\label{thm:two-harmonic-rank}
+Let $M=2$, $K\ge1$, and let $\epsilon=1$ for fixed positive weights and
+$\epsilon=0$ for unknown weights. Set $h=\max(5-K,0)$ and
+$e_K=\min(4,2K-1)-\min(4,K)$. The generic rank of
+$\Phi_{\le4}^{O(2)}$ is
+\[
+ 15-\binom{h+1}{2}-\mathbf 1_{\{K=1\}}-\epsilon e_K .
+\]
+In increasing order of $K$, the ranks through first saturation are
+$4,9,12,14,15$ for unknown weights and $4,8,11,14,15$ for fixed weights.
+\end{theorem}
+
+\begin{proof}
+Write $\mathbb E f=\sum_iw_if(s_i,P_i,Q_i,C_i)$ and
+$\mu_j=\mathbb E s^j$, with $\mu_0=1$. The 15 coordinates are
+\[
+ \mu_1,\ldots,\mu_4,\quad
+ \mathbb E[s^jP],\,\mathbb E[s^jQ]\ (0\le j\le2),\quad
+ \mathbb E P^2,\,\mathbb E[PQ],\,\mathbb E Q^2,\quad
+ \mathbb E C,\,\mathbb E[sC].
+\]
+For one atom they contain the four generators and hence have rank four.
+For at least two distinct $s_i$, the last two coordinates have rank two
+in the $C_i$ variables alone. All preceding coordinates are independent of
+these variables.
+
+For fixed weights, differentiating $\mu_j$ in $s_i$ gives $j w_i s_i^{j-1}$.
+Vandermonde interpolation gives rank $\min(4,K)$.
+For unknown weights, temporarily vary the weights freely and include
+$\mu_0$. A linear relation among the five differentials is a polynomial of
+degree at most four whose values and first derivatives vanish at the $K$
+distinct nodes. Such polynomials are exactly the multiples of
+$\prod_i(t-s_i)^2$ of degree at most four. The rank is $\min(5,2K)$.
+Restriction to the hyperplane $\mu_0=1$ lowers it by one. Denote the
+resulting DC rank in either weight model by $r_s$.
+
+Suppose $K\ge3$. Form $A_{ij}=\sqrt{w_i}s_i^j$ for $0\le j\le2$,
+and let the rows of $Y$ be $\sqrt{w_i}(P_i,Q_i)$. Denote the six mixed
+DC-power entries by $B=A^\top Y$ and the three power products by the
+symmetric matrix $D=Y^\top Y$. The matrix
+$H=A^\top A=(\mu_{j+k})_{0\le j,k\le2}$ is invertible. Decomposing $Y$
+into its projection on $\operatorname{col} A$ and its orthogonal complement
+gives
+\[
+ D-B^\top H^{-1}B=Z^\top Z,\qquad Z\in\RR^{(K-3)\times2}.
+\]
+For fixed nodes and weights, $(B,Z)$ are independent linear coordinates on
+$Y$. The map $Z\mapsto Z^\top Z$ has generic rank $b=0,2,3$ for
+$K=3,4,\ge5$, respectively. For one nonzero row the derivative of its
+outer square is injective. For two independent columns the differential
+attains each symmetric $E$ by taking
+$\dot Z=\tfrac12 Z(Z^\top Z)^{-1}E$. An orthonormal frame of the complement of
+$\operatorname{col} A$ can be chosen smoothly on a neighborhood, so
+$(s,w,Y,C)\mapsto(s,w,B,Z,C)$ is a local diffeomorphism on the open
+locus of distinct nodes and positive weights. Subtracting
+$B^\top H^{-1}B$ is an invertible output change using only the measured
+coordinates, in which the transformed moment map has block-triangular
+Jacobian with diagonal block ranks $r_s, 6, b, 2$. The first thirteen
+entries therefore have rank $r_s+6+b$. Positivity of the powers and the strict inequality
+$C_i^2<P_i^2Q_i$ leave these generic ranks unchanged since they hold on
+a nonempty open subset of the orbit coordinates.
+
+When $K=2$, interpolate each power by an affine polynomial in $s$.
+The coefficients are determined by the observations against $1,s$, since
+$(\mu_{j+k})_{0\le j,k\le1}$ is invertible. These four mixed observations
+vary independently with the four power values at fixed nodes and weights.
+The expectations of their quadratic products require only
+$\mu_0,\mu_1,\mu_2$, and multiplication by $s^2$ requires only moments
+through $\mu_3$. Thus the first thirteen entries have rank $r_s+4$.
+Adding the two $C$ coordinates in each case gives the asserted formula.
+\end{proof}
+
+For $K=3$ with unknown weights the slice has dimension 14. The circle
+group also measures $\mathbb E\operatorname{Im}U$ and
+$\mathbb E[s\operatorname{Im}U]$. Its rank on the slice is 14.
+Here is a finite certificate for the extra two ranks. Use the three rows of slice
+coordinates $(s,z_1,\operatorname{Re}z_2,\operatorname{Im}z_2)$
+\begin{equation}\label{eq:circle-witness}
+  (512,14,2,22),\quad(513,21,21,19),\quad(514,20,1,12)
+\end{equation}
+and weights $(1,2,3)/6$. To specify the row order, list the nondecreasing
+zero-sum frequency words by degree and then lexicographically, retaining
+the smaller of a word and its sorted negative. Use the real part followed
+by the imaginary part when the two words differ, and the real part alone
+otherwise. Multiply the twelve signal columns by six and append the
+derivatives in $w_1,w_2$ after substituting $w_3=1-w_1-w_2$. Direct
+differentiation gives determinant $51725\bmod 1000003$ for the first
+fourteen rows with all columns. Its nonvanishing attains the dimension
+bound. For $O(2)$ the regular fiber on the slice consequently has
+dimension two, and for $SO(2)$ it has dimension zero.
+
+\subsection{A real fiber and its parameters}
+\begin{proposition}\label{prop:circle-fiber}
+Consider $M=2$, $K=3$ with unknown weights. On the locus of distinct
+DC values, positive weights and $P_i,Q_i>0$, $C_i^2<P_i^2Q_i$, the
+unlabeled $O(2)$ fiber through order four has two real parameters.
+They are the free coefficients of a support cubic and a phase interpolant.
+For the data in \eqref{eq:circle-witness} their admissible set contains
+the closed rectangle $|u|\le 1/1000$, $|v|\le1$ in the coordinates below.
+\end{proposition}
+\begin{verifnote}
+For the closed rectangle, the declarations in
+\path{Tier1B/O2RealFiber.lean} are
+\path{Tier1B.Fiber.feasible_bounds},
+\path{Tier1B.Fiber.real_two_parameter_fiber},
+\path{Tier1B.Fiber.ordered_moment_constant},
+\path{Tier1B.Fiber.o2_haar_word_eq},
+\path{Tier1B.Fiber.o2_haar_moment_constant},
+\path{Tier1B.Fiber.physical_parameters_faithful}
+and \path{Tier1B.Fiber.continuous_physical_parameters}.
+\end{verifnote}
+
+\begin{proof}
+Let $\Lambda(t^j)=\mu_j$ for $0\le j\le4$, and take $F_0$ to be the
+monic cubic of the reference support. Every monic candidate $F$ satisfies
+$\Lambda(F)=\Lambda(tF)=0$. On polynomials of degree at most two these
+two functionals are independent, as their restriction to $1,t$ has
+positive Gram determinant. Their common kernel is generated by the monic
+quadratic $q_2$ orthogonal to $1,t$. Hence $F=F_u=F_0+uq_2$.
+For three distinct real roots $t_i$ of $F_u$, the weights are
+$\Lambda(\ell_i)$, where $\ell_i$ are their quadratic Lagrange basis
+polynomials. To check exactness through degree four,
+divide any such polynomial by $F_u$. The remainder has degree at most two
+and the quotient has degree at most one, so $\Lambda$ vanishes on the
+discarded multiple of $F_u$. The roots remain real and distinct for $u$
+near zero and the recovered weights remain positive.
+
+Each power has a unique interpolating polynomial of degree at most two
+on these three nodes. Its three pairings against $1,t,t^2$ are measured,
+so its coefficients are given by the inverse of $H$. They are independent
+of $u$. All products of the power interpolants have degree at most four
+and hence the same expectation at every admissible $u$. The phase
+interpolant is constrained only by its pairings with $1,t$ and is
+therefore $C_v=C_0+v q_2$, for one particular solution $C_0$.
+Formula \eqref{eq:two-harmonic-lift} constructs a real signal at each node
+satisfying the stated strict inequalities. Conversely the unlabeled nodes
+determine $F_u$, and their pairs $(t_i,C_i)$ determine $C_v$. The
+quadratic coefficients of the two polynomials recover $u,v$ after
+subtracting their reference values. Thus the construction exhausts the
+fiber on this locus and the parameters persist under relabeling.
+
+For \eqref{eq:circle-witness} center the coordinate at $t=s-513$.
+The reference nodes are $-1,0,1$, $\Lambda(t)=1/3$ and
+$\Lambda(t^2)=2/3$. The interpolants and support data are
+\begin{align*}
+ F_0&=t^3-t, & q_2&=t^2-t/5-3/5,\\
+ P(t)&=-143t^2+102t+441, &
+ Q(t)&=(-971t^2-343t)/2+802,\\
+ C_0(t)&=-8865t^2+4t+9261 .
+\end{align*}
+At both endpoints of the intervals of radius $1/100$ about the three
+nodes, $|F_0|>9/1000$ and $|q_2|<2$. The signs at the two endpoints of
+each interval are opposite and persist for $|u|\le1/1000$.
+Each interval thus contains exactly one simple root $t_i$. To display
+the bounds used in the lift, substitute these intervals in the polynomials
+in nested form, and in
+\[
+ w_i=\frac{2/3-(t_j+t_k)/3+t_jt_k}{(t_i-t_j)(t_i-t_k)}
+ \qquad(\{i,j,k\}=\{1,2,3\}).
+\]
+For $|v|\le1$, outward rational bounds in the order of the three nodes are
+\[
+\begin{array}{c@{\quad}rrrr}
+\toprule
+ \text{center}&w_i>&P(t_i)>&Q(t_i)>& |C_v(t_i)|<\\
+\midrule
+ -1&3/20&192&479&570\\
+  0&29/100&439&800&9263\\
+  1&47/100&398&133&577\\
+\bottomrule
+\end{array}
+\]
+In particular $P(t_i)^2 Q(t_i)-C_v(t_i)^2>17\,000\,000$ on the whole
+rectangle. Ordering the roots makes them continuous, and the Lagrange
+weights and \eqref{eq:two-harmonic-lift} then vary continuously as well.
+\end{proof}
+
+\subsection{Three harmonics and the sampling boundary}
+Sampling replaces the zero-frequency condition for a Fourier word by a
+congruence. We first determine when the two conditions agree in every
+degree through $d$.
+
+\begin{lemma}[Bandlimited transfer]\label{lem:no-alias}
+In Fourier series coordinates on $V_{M,L}$, if $L>2M$ and $L>dM$,
+the moments through order $d$ for $C_L$ and $D_L$ equal those for
+$SO(2)$ and $O(2)$, respectively.
+\end{lemma}
+\begin{verifnote}
+The averaging and time-domain equivariance identities are
+\path{Tier1B.Band.bandlimited_average_transfer},
+\path{Tier1B.Band.dihedral_average_transfer},
+\path{Tier1B.Band.sampledCoefficient_shift},
+\path{Tier1B.Band.sampledCoefficient_reflect} and
+\path{Tier1B.Band.sampled_dihedral_average_transfer} in
+\path{Tier1B/BandlimitTransfer.lean}.
+\end{verifnote}
+
+\begin{proof}
+A monomial in at most $d$ Fourier coefficients with frequency sum $a$
+has rotation character $e^{ia\theta}$. Its normalized cyclic average
+survives exactly when $L$ divides $a$, while the circle average survives
+exactly when $a=0$. These conditions agree for $|a|\le dM<L$. In either
+case adding reflection takes the real part. The sampled modes are
+distinct modulo $L$ since $L>2M$, so the inverse discrete Fourier
+transform identifies the coefficient space with $V_{M,L}$.
+\end{proof}
+
+\begin{theorem}[Three harmonics]\label{thm:bandlimited}
+For $M=K=3$ with unknown weights the ranks through order four are 19
+for $O(2)$ and 20 for $SO(2)$. The same ranks hold on $V_{3,L}$ for
+$D_L,C_L$ at every $L\ge13$. At $L=12$ the dihedral rank becomes
+20, both on the full bandlimited space and upon restriction to
+$z_{1,i}>0$ real for each $i$.
+\end{theorem}
+\begin{verifnote}
+The rank statements are
+\path{Tier1B.Band.o2_generic_rank},
+\path{Tier1B.Band.so2_generic_rank},
+\path{Tier1B.Band.bandlimited_ranks} and
+\path{Tier1B.Band.boundary_jump} in
+\path{Tier1B/BandlimitTransfer.lean}.
+\end{verifnote}
+
+\begin{proof}
+Counting zero-sum words as above gives $1,4,6,14$ real invariant
+coordinates in degrees one to four under $O(2)$ and $1,4,8,18$ under
+$SO(2)$. The Gram calculation in Theorem~\ref{thm:two-harmonic-rank}
+now has three powers. At three distinct nodes $A$ is square, and
+$D=B^\top H^{-1}B$ determines all six quadratic power products.
+These products are independent coordinates among the 25 word coordinates, since they correspond to the distinct words obtained by adjoining the pairs
+$(j,-j)$ and $(k,-k)$ for $1\le j\le k\le3$. The entries of $H,B$
+use other words. This gives the upper bound $25-6=19$. In the cyclic
+comparison, independent rotations account for three directions of the
+23-dimensional raw parameter space, giving the upper bound 20.
+
+For explicit lower bounds let the three rows
+$(s,\operatorname{Re}z_1,\operatorname{Im}z_1,\ldots,
+\operatorname{Re}z_3,\operatorname{Im}z_3)$ be
+\[
+ (512,22,0,13,2,25,9),\quad
+ (513,10,0,1,20,21,18),\quad (514,28,0,26,14,16,1)
+\]
+and take $w=(1,2,3)/6$. Build the Jacobian from the frequency words
+with the row convention of \eqref{eq:circle-witness}, retaining only
+real parts for the dihedral model. Scale signal columns by six. Select
+the pivot columns of this integer matrix and the pivot columns of its
+transpose by row reduction over $\QQ$, reading pivots in the given
+order. For zero-sum words the resulting determinants have residues
+$621282$ (order 19) and $132947$ (order 20) modulo $1000003$.
+These nonzero minors establish both ranks. Lemma~\ref{lem:no-alias}
+applies for $L\ge13$. Thus the dihedral fiber has dimension four in raw
+coordinates, including three independent rotations of the components.
+
+At $L=12$, a nonzero sum divisible by 12 requires four frequencies all
+equal to $3$ or all equal to $-3$. This contributes
+$\mathbb E\operatorname{Re}(z_3^4)$ in the dihedral model and both
+real and imaginary parts in the cyclic model. The following determinants
+use the same witness and pivot rule, with words sorted after including
+these additional terms. The last column lists residues modulo $1000003$.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model on $V_{3,12}$ & $n$ & $r$ & $n-r$ & residue\\
+\midrule
+$D_{12}$, unknown weights &23&20&3&600748\\
+$D_{12}$, fixed positive weights &21&19&2&150623\\
+$D_{12}$, fixed first-mode phases, unknown weights &20&20&0&108584\\
+$C_{12}$, unknown weights &23&22&1&294424\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first and last upper bounds follow by adding one and two rows
+to the respective unaliased maps. For fixed weights the unaliased rank
+is at most $21-3=18$ by rotation invariance. Varying the prescribed
+positive weights only rescales the corresponding blocks of signal
+columns by nonzero factors, so the displayed minor still certifies rank
+19. On the phase restriction the domain dimension gives the upper bound.
+The extra real observable depends on absolute phase at this length.
+Thus the third row concerns a restriction of the signal space. The
+fixed-weight and cyclic boundary ranks in the table follow from the
+preceding determinant calculations.
+\end{proof}
+
+\subsection{Three-dimensional low-resolution spherical harmonics}
+The same power-Gram mechanism produces fourth-order moment fibers even for
+completely asymmetric ($C_1$) three-dimensional volumes once the density is
+truncated to low angular degree on a single radial shell.
+
+\begin{proposition}[Three-dimensional single-shell rank]\label{prop:so3-quadrupole}
+Let $V=V_0\oplus V_1\oplus V_2\cong \RR\oplus\RR^3\oplus\Sym^2_0(\RR^3)$ be
+the nine-dimensional real $SO(3)$ representation of monopole $s\in\RR$, dipole
+$u\in\RR^3$, and traceless symmetric quadrupole $Q\in\Sym^2_0(\RR^3)$. Fix
+$K\ge1$, let $\epsilon=1$ for fixed positive weights and $\epsilon=0$ for
+unknown weights, and set $h=\max(5-K,0)$ and $e_K=\min(4,2K-1)-\min(4,K)$.
+Through order four, the $SO(3)$- and $O(3)$-invariant subspaces coincide and
+have $18$ linearly independent coordinates. On the six-dimensional generic
+orbit space per component, the generic rank of
+$\Phi_{\le4}^{SO(3)}=\Phi_{\le4}^{O(3)}$ is
+\[
+ 18-\binom{h+1}{2}-2\,\mathbf{1}_{\{K=1\}}-\epsilon e_K .
+\]
+In increasing order of $K$, the ranks through first saturation are
+$6,12,15,17,18$ for unknown weights and $6,11,14,17,18$ for fixed positive
+weights. In particular, genuine positive-dimensional fourth-order fibers occur
+already at $K=2$ in both weight models ($n=13,r=12$ and $n=12,r=11$) and at
+$K=3$ for fixed weights ($n=18,r=14$). Moreover, for any radial basis
+$f_{s,u,Q}(v)=s\phi_0(\|v\|)+(u\cdot\hat v)\phi_1(\|v\|)+(\hat v^\top Q\hat v)\phi_2(\|v\|)$
+($\phi_\ell(\|v\|)\in L^1(\RR^3)$, $\hat v=v/\|v\|$) and any class- and
+pose-independent linear detector operator $B_\eta$, the Jacobian rank of the
+three-dimensional tomographic moment map through order four is bounded above by
+the same formula.
+\end{proposition}
+
+\begin{proof}
+By Weyl's first fundamental theorem for $SO(3)$, every polynomial
+$SO(3)$-invariant on $(s,u,Q)$ is generated by contractions using $\delta_{ij}$
+together with at most one alternating tensor $\varepsilon_{ijk}$ contracted with
+three vectors built from $u$ and $Q$. Since $Q$ is symmetric and traceless,
+antisymmetry of $\varepsilon$ annihilates any contraction unless the three slots
+are linearly independent vectors built from $u$ and $Q$; the least such
+invariant is $\det[u,Qu,Q^2u]$, which has degree $1+2+3=6$ in $(u,Q)$. Hence
+all $SO(3)$-invariants through degree five are even under spatial inversion
+$-I_3$ and coincide with $O(3)$-invariants.
+
+Every $\delta_{ij}$-contraction is a polynomial in $s$, $\operatorname{tr}(Q^k)$
+($k\ge2$), and $u^\top Q^m u$ ($m\ge0$). Because $Q$ is $3\times3$ symmetric and
+traceless, Cayley--Hamilton gives
+$Q^3-\tfrac12\operatorname{tr}(Q^2)Q-\tfrac13\operatorname{tr}(Q^3)I_3=0$, so
+multiplying by $Q$ and taking traces yields
+$\operatorname{tr}(Q^4)=\tfrac12(\operatorname{tr}(Q^2))^2$, while $u^\top Q^m u$
+for $m\ge3$ has degree at least five. Put
+\[
+ P_1=\|u\|^2,\quad P_2=\operatorname{tr}(Q^2),\quad
+ C_1=u^\top Q u,\quad C_2=\operatorname{tr}(Q^3),\quad D_4=u^\top Q^2 u.
+\]
+All invariants through degree four are therefore spanned by the $18$
+monomials: $s$ (degree~$1$); $s^2, P_1, P_2$ (degree~$2$);
+$s^3, sP_1, sP_2, C_1, C_2$ (degree~$3$); and
+$s^4$, $s^2P_1$, $s^2P_2$, $P_1^2$, $P_1P_2$, $P_2^2$, $sC_1$, $sC_2$, $D_4$
+(degree~$4$). On the open slice where $Q=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)$
+with $\lambda_1>\lambda_2>\lambda_3$, $\lambda_1+\lambda_2+\lambda_3=0$, and
+$u_1,u_2,u_3>0$, the Jacobian determinant
+\[
+ \det\frac{\partial(P_2,C_2)}{\partial(\lambda_1,\lambda_2)}
+ =-6(\lambda_1-\lambda_2)(\lambda_1-\lambda_3)(\lambda_2-\lambda_3)
+\]
+is nonzero, and
+$(P_1,C_1,D_4)^\top=(\sum_{a=1}^3 \lambda_a^j u_a^2)_{j=0,1,2}$ is an invertible
+Vandermonde image of $(u_1^2,u_2^2,u_3^2)$. Hence $(s,P_1,P_2,C_1,C_2,D_4)$
+are algebraically independent, form local coordinates on the six-dimensional
+regular $SO(3)$-orbit quotient, and make the $18$ mixture expectations linearly
+independent.
+
+Order the first $13$ coordinates exactly as the $(s,P_1,P_2)$ block in
+Theorem~\ref{thm:two-harmonic-rank}. The exact block-triangular Jacobian
+decomposition of Theorem~\ref{thm:two-harmonic-rank} gives rank $3$ for $K=1$
+and $13-\binom{h+1}{2}-\epsilon e_K$ for $K\ge2$ for this block, because the
+map $(s,P_1,P_2)$ depends on $3K$ independent parameters and the remaining
+coordinates $(C_1,C_2,D_4)$ are disjoint from it. The last five expectations,
+$(\mathbb E C_1,\mathbb E[sC_1],\mathbb E C_2,\mathbb E[sC_2],\mathbb E D_4)$,
+differentiate onto the $(C_{1,i},C_{2,i},D_{4,i})$ columns with rank $3$ for
+$K=1$ and rank $2+2+1=5$ on distinct $s_i$ for $K\ge2$. Adding both block ranks
+proves the formula (agreeing with $18-2\cdot\mathbf{1}_{\{K=1\}}-\binom{h+1}{2}-\epsilon e_K$
+since $h=4$ at $K=1$). Finally, because $A_{H,\eta}(s,u,Q)=B_\eta\mathcal P_H(f_{s,u,Q})$
+satisfies $A_{H,\eta}(R\cdot(s,u,Q))=A_{HR,\eta}(s,u,Q)$ for all $R\in SO(3)$,
+Haar invariance on $SO(3)$ as in~\eqref{eq:tomographic-transfer} expresses the
+tomographic moments through order four as a fixed linear image of
+$M_j^{SO(3)}$, yielding the tomographic upper bound.
+\end{proof}
+
+\begin{remark}[Higher angular cutoff and radial shells]\label{rem:so3-multishell}
+Exact Weyl/Molien counts in \path{scripts/verify_so3_lowres.py} show both the
+scope and the resolution boundary of this single-shell defect:
+\begin{enumerate}
+\item On a single shell with $\ell\le3$ ($\dim V=16$, $13$ orbit parameters per
+component), chirality enters at degree four: the cumulative invariant dimensions
+through degree four are $39$ for $SO(3)$ and $36$ for $O(3)$. Under
+three-dimensional tomographic projection, spatial inversion satisfies
+$\mathcal P_H(f\circ(-I_3))(u,v)=\mathcal P_H f(-u,-v)=\mathcal P_{\tilde H} f(u,v)$
+with $\tilde H=\operatorname{diag}(-1,-1,1)H\in SO(3)$, so for any detector
+operator commuting with the in-plane half-turn $(u,v)\mapsto(-u,-v)$
+(such as centered isotropic or astigmatic CTFs), the projected moments factor
+through $\Phi_{\le4}^{O(3)}$. At $K=2$ with unknown weights ($n=27$), the
+$6\times6$ Gram matrix on $(1,s,s^2,P_1,P_2,P_3)$ imposes $\binom{5}{2}=10$
+constraints, still forcing a defect $36-10=26<27$.
+\item By contrast, once two radial shells with $\ell\le2$ are resolved
+($\dim V=18$, $15$ orbit parameters), cross-shell invariants raise the
+fourth-order $O(3)$ invariant count from $18$ to $112$ ($126$ for $SO(3)$),
+overcoming the power-Gram bottleneck for small $K$. Thus generic asymmetric
+($C_1$) particles encounter this defect specifically in single-shell
+low-resolution regimes (such as low-SNR small or flexible complexes or
+low-resolution \emph{ab initio} initialization), whereas $D_L$-scaffolded
+oligomers (Proposition~\ref{prop:chiral-tomographic}) retain it at all
+resolutions.
+\end{enumerate}
+\end{remark}
+
+\section{Power Gram matrices and the five-point phase transition}
+\label{sec:discrete}
+\suppressfloats[t]
+
+Here the signals range over all of $\RR^L$ and the mixture weights are
+unknown unless specified. Write $N=N_{\mathrm{inv}}$ for the number of
+independent coordinates through the order in question. For a polynomial
+$f$ on single signals put $\langle f\rangle=\sum_iw_i f(x_i)$.
+
+\subsection{Four cases forced by quadratic powers}
+
+The moment matrix of a $K$-atomic measure has rank at most $K$
+\cite{CurtoFialkowMoeller2008}. In the dihedral model, quadratic powers
+give a block of this matrix whose entries are observed through order four.
+
+\begin{theorem}\label{thm:gram-four}
+Let $L\ge5$, $K\ge2$, $m=\lfloor L/2\rfloor$ and $n=K(L+1)-1$.
+The generic rank of $\Phi^{D_L}_{\le4}$ satisfies
+\begin{equation}\label{eq:disc-gram-bound}
+ r\le \min\{n,N-g_K\},\qquad
+ g_K=\binom{\max(m+3-K,0)+1}{2}.
+\end{equation}
+The condition $N\ge n>N-g_K$ holds precisely at the four pairs in
+Table~\ref{tab:disc-gram}. At each pair the bound is attained.
+\end{theorem}
+
+\begin{verifnote}
+For the five-point rank, \path{Tier1/MainTheorem.lean} contains
+\path{Tier1.main_rank_defect} and \path{Tier1.main_five_ranks}.
+For the six-point rank, \path{Tier1B/D6K4Rank.lean} contains
+\path{Tier1B.D6.generic_rank} and
+\path{Tier1B.D6.averaged_rank_on_locus}.
+\end{verifnote}
+
+\begin{table}[hbp]
+\centering
+\caption{Quartic defects forced by the power Gram bound. The final
+column gives a minor of order $r$ modulo $1\,000\,003$ in orbit-sum coordinates.}
+\label{tab:disc-gram}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$L$&$K$&$n$&$N$&$r$&$n-r$&Minor\\
+\midrule
+5&3&17&19&16&1&602853\\
+6&4&27&28&25&2&513523\\
+7&4&31&33&30&1&929476\\
+8&5&44&45&42&2&630070\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Take the zero-frequency coefficient $s$ and $P_j=|\widehat x_j|^2$,
+$1\le j\le m$. These $m+1$ quantities are algebraically independent.
+Indeed, prescribe $s$ arbitrarily and each $P_j>0$, choose the positive
+square roots as real Fourier coefficients, and complete by conjugation.
+At even length the last coefficient is the real Nyquist coefficient.
+Every such choice is the DFT of a real signal.
+
+Set $v=(1,s,s^2,P_1,\ldots,P_m)^\top$. Each entry of
+$G=\langle vv^\top\rangle$ is a linear function of the moment coordinates
+and the constant mass. The decomposition into $K$ outer products gives
+$\rank G\le K$, hence every minor of order $K+1$ vanishes identically.
+If $K\ge m+3$ there is nothing further to prove for the bound.
+Otherwise let $H$ be the leading $K$-square block and write the remaining
+blocks as $B,D$, with $B$ in the upper right. The first $K$ functions in
+$v$ are linearly independent. Their evaluation vectors span $\RR^K$,
+since a linear form annihilating their span would be an identity among
+the functions. Choose $K$ points with independent evaluations. With
+positive weights $H$ is then positive definite, so $\det H\ne0$ on a
+nonempty open set. Writing $b_a$ for column $a$ of $B$, the border identities are
+\[
+ (\det H)D_{ab}-b_a^\top\operatorname{adj}(H)b_b=0,\qquad a\le b.
+\]
+They also hold at $\det H=0$. On the open set they determine $g_K$
+distinct coordinates. Indeed, for $K\ge3$ the entries of $D$ are
+expectations of distinct quadratic products of the remaining powers,
+none of which occurs in $H$ or $B$. For $K=2$ the remaining features
+are $s^2,P_1,\ldots,P_m$. Their products are $s^4,s^2P_j,P_iP_j$
+with $i\le j$, whereas $H,B$ use only $1,s,s^2,s^3,P_j,sP_j$.
+In each case algebraic independence of $s,P_1,\ldots,P_m$ makes the
+distinct monomials linearly independent as functions of a single signal.
+They extend, degree by degree, to linear moment coordinates. Eliminating
+the $g_K$ entries proves \eqref{eq:disc-gram-bound} on the open set.
+The larger Jacobian minors vanish identically as polynomials.
+
+For the count, let $\mathcal C(g)$ be the cycles of $g$ on the $L$
+sites. The number of coordinates is
+\[
+ N=\frac{1}{2L}\sum_{g\in D_L}\sum_{j=1}^4[t^j]
+       \prod_{c\in\mathcal C(g)}(1-t^{|c|})^{-1}.
+\]
+Indeed a fixed monomial has constant exponent along each cycle, and
+averaging the fixed-monomial counts gives the orbit count. A shift by
+$a$ has $\gcd(a,L)$ cycles of length $L/\gcd(a,L)$. A reflection
+$j\mapsto a-j$ has as many fixed sites as solutions of $2j=a\bmod L$,
+with the remaining sites paired. The following table gives the resulting counts.
+\[
+\begin{array}{l@{\quad}*{9}{r}}
+\toprule
+ L &  5 &  6 &  7 &  8 &  9 & 10 & 11 & 12 &  13\\
+ N & 19 & 28 & 33 & 45 & 53 & 68 & 79 & 99 & 113\\
+ \midrule
+ L &  14 &  15 &  16 &  17 &  18 &  19 &  20 &  21 &  22\\
+ N & 137 & 156 & 185 & 208 & 243 & 271 & 312 & 346 & 393\\
+\bottomrule
+\end{array}
+\]
+Substitution for $2\le K\le m+2$ gives the four pairs in the statement.
+For $L\ge23$ and this range of $K$, the successive increment of $n+g_K$
+is $(L+1)-(m+3-K)>0$. Its maximum is $(m+2)(L+1)$. Every orbit of
+quartic monomials has at most $2L$ elements, whence
+\[
+ N\ \ge\ \frac{1}{2L}\binom{L+3}{4}
+ \ \ge\ \frac{(L+4)(L+1)}2\ \ge\ (m+2)(L+1).
+\]
+The middle inequality reduces to $L^2-19L-90\ge0$. For $K\ge m+3$
+we have $g_K=0$, completing the exhaustion of this bound.
+
+To certify the lower bounds, let $f_O$ be
+the sum of the distinct monomials in an orbit $O$. Enumerate rows by
+degree and then by the lexicographically least sorted index tuple in
+$O$. Scale the signal columns of the Jacobian by $1/w_i$. Its row at
+these coordinates is
+\begin{equation}\label{eq:discrete-minor-row}
+ \bigl(\nabla f_O(x_1),\ldots,\nabla f_O(x_K),
+       f_O(x_1)-f_O(x_K),\ldots,f_O(x_{K-1})-f_O(x_K)\bigr).
+\end{equation}
+For row $i$, seed Python's \texttt{random.Random} with
+$415099+10001L+i-1$, where $1\le i\le K$. Its first $L$ draws from
+\texttt{randrange(1,1000)} give the signal. Take $w_i=1/K$. Reduce
+\eqref{eq:discrete-minor-row} modulo $1\,000\,003$. Traverse columns in
+order, use the first available nonzero pivot in each column, swap its
+row into the next pivot position, and clear all entries below it. The
+product of the pivots gives the determinant of the minor with rows in
+pivot order and columns in their original order. This gives the last
+column of Table~\ref{tab:disc-gram}. Each nonzero residue proves the
+same lower bound over $\QQ$ and hence over $\RR$. The complete row
+and column lists are recorded in \path{data/discrete_results.csv}.
+\end{proof}
+
+\subsection{Capacity through order three}
+\suppressfloats[t]
+
+Define the cubic capacity $K_{\max}$ as the greatest number of
+unknown-weight components for which the map through order three has
+generic full column rank on the indicated parameter space. For the even
+fold at $L=2h$ use $(\Pi^{\mathrm{even}}_Lx)_a=x_a+x_{-1-a}$,
+$0\le a<h$. The alternating vector is invisible under every translated
+fold. In fact, if all such folds vanish, the $a=0$ component implies
+$x_j+x_{j-1}=0$ for every $j$. We take the quotient by this line in
+each component, giving $KL-1$ parameters.
+
+\begin{proposition}\label{prop:cubic-capacity}
+For $6\le L\le16$ the cubic capacities of the cyclic, dihedral and
+folded models are given in Table~\ref{tab:disc-cubic}.
+\end{proposition}
+
+\begin{table}[hbp]
+\centering
+\caption{Cubic capacities. Each entry gives
+$(N,K_{\max},b)$, where $b$ is a full-column minor at $K_{\max}$
+modulo $1\,000\,003$. The even fold uses the quotient by the Nyquist line.}
+\label{tab:disc-cubic}
+\small
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$L$&$C_L$&$D_L$&Fold\\
+\midrule
+6&$(15,2,742043)$&$(12,1,289085)$&$(9,1,44884)$\\
+7&$(17,2,436223)$&$(13,1,905700)$&$(13,1,358247)$\\
+8&$(21,2,104787)$&$(16,1,810649)$&$(12,1,385505)$\\
+9&$(25,2,13466)$&$(18,1,443184)$&$(18,1,91541)$\\
+10&$(29,2,734539)$&$(21,2,173494)$&$(17,1,875752)$\\
+11&$(33,2,25276)$&$(23,2,321356)$&$(23,2,3707)$\\
+12&$(39,3,7332)$&$(27,2,581910)$&$(22,1,472980)$\\
+13&$(43,3,631916)$&$(29,2,665785)$&$(29,2,974324)$\\
+14&$(49,3,74725)$&$(33,2,438135)$&$(28,2,724108)$\\
+15&$(55,3,430580)$&$(36,2,619614)$&$(36,2,827648)$\\
+16&$(61,3,200069)$&$(40,2,754590)$&$(34,2,401802)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Counting orbits as above through degree three gives the first two
+values of $N$ in each row. For the fold, enumerate the degree-$j$
+output monomials in lexicographic order of their sorted index tuples,
+$j=1,2,3$. Expand each product of folded coordinates and replace every
+time-domain monomial by its cyclic orbit representative. The coefficient
+at a representative counts the terms producing that orbit. Averaging
+shifts multiplies each column by a fixed nonzero factor, so the rational
+row rank gives the number of independent observations. Retain the first
+linearly independent rows in each degree. With $n=K(L+1)-1$ or $KL-1$
+as appropriate, substitution of $K_{\max}+1$ gives $n>N$ in every case.
+
+For the lower bounds in the first two models, apply
+\eqref{eq:discrete-minor-row} with cyclic or dihedral orbits. For the
+fold use instead the retained output monomials summed over all shifts
+of their input. For the folded minors specifically, use consecutive draws from \texttt{random.Random}
+with seed $280000+L$, filling the $K$ signals in order with
+\texttt{randrange(1,50)}. The weights may all be positive since their
+signal-column factors were removed. At even lengths omit the last
+signal column of each component to choose a complement to the
+alternating vector. The same modular elimination gives the three
+minor residues in each row. Thus the dimension upper bound is attained.
+The selected indices for the fold are recorded in
+\path{data/projected_results.csv}.
+\end{proof}
+
+\newpage
+\subsection{Five sites and three components}
+
+\begin{theorem}\label{thm:five-ranks}
+For three components of length five with unknown weights the generic
+ranks through order four for $C_5$, $D_5$, and the odd fold are
+$17,16,13$, respectively. The regular real fibers have local dimensions
+$0,1,4$. The $D_5$ rank through order five is $17$. At any prescribed
+strictly positive weights the $D_5$ rank through order four is $15$.
+\end{theorem}
+
+\begin{verifnote}
+The rank bound and the five ranks on a
+common principal open set are \path{Tier1.main_rank_defect} and
+\path{Tier1.main_five_ranks} in \path{Tier1/MainTheorem.lean}.
+The fixed-weight witness for every positive weight vector is
+\path{Tier1.known_positive_weights_rank} in
+\path{Tier1/RankLowerBounds.lean}.
+\end{verifnote}
+
+\begin{proof}
+Use the positive signal rows and weights
+\[
+ (4,5,1,6,5),\quad(1,3,7,1,2),\quad(5,1,1,6,6),
+ \qquad w=(1,2,3)/6.
+\]
+For the dihedral orbit-sum Jacobian, restored to its original column
+scales, the first 16 rows and columns have determinant
+$44492344000000/27$. Adding row 19 and column 16
+(zero-based indices) gives determinant $965403222426500000/729$
+through order five. The degree-four upper bound follows from
+Theorem~\ref{thm:gram-four}. The first 15 rows restricted to the 15
+signal columns have determinant $1226855000000/9$. Changing to any
+positive fixed weights only rescales these columns.
+
+The cyclic minor on the first 17 rows is
+$365319941734104780997/26244$. The odd fold has two outputs $Y_1,Y_2$
+and hence 14 listed entries through order four. Both first
+moments equal $2\langle s\rangle/5$, so the rank is at most 13.
+In degree order, and then by increasing exponent of $Y_2$, rows
+$0,2,\ldots,13$ on the first 13 columns have determinant
+$-475538627428352/3955078125$, including the shift averages.
+These minors attain the stated upper bounds. All these minors are nonzero at the
+same point, so their joint nonvanishing is a nonempty open condition.
+On its free locus the finite group and label quotients preserve local
+dimension. By Proposition~\ref{prop:fiber-dimension}, subtracting the
+three ranks from 17 gives the stated dimensions.
+A tangent with fixed weights would lie in the kernel of the 15-column
+signal Jacobian. Its full column rank therefore forces every nonzero
+tangent to the regular dihedral fiber to change the weights.
+\end{proof}
+
+\begin{theorem}\label{thm:five-global}
+Five is the least order giving generic global recovery of a real
+three-component $D_5$ mixture with unknown positive weights, up to
+permutation and independent dihedral actions. After demixing the
+cubic invariants, one measured quartic scalar suffices to resolve all
+remaining choices.
+\end{theorem}
+
+\begin{verifnote}
+The measured scalar is \path{Tier1.selector_from_measured}
+in \path{Tier1/FourierReadout.lean}. The cleared differences and
+their common witness are \path{Tier1.cleared_branch_difference}
+and \path{Tier1.paper_seven_mixture_differences} in
+\path{Tier1/Branches.lean}. Positivity and separation at explicit
+witnesses are \path{Tier1.main_branch_separation} in
+\path{Tier1/MainTheorem.lean}.
+\end{verifnote}
+
+\begin{proof}
+Suppose first that the three DC values $s_i$ are distinct. Set
+$m_j=\langle s^j\rangle$, $m_0=1$, and $W=(s_i^a)_{0\le a\le2,\,1\le i\le3}$.
+The Hankel matrix $H=(m_{a+b})_{0\le a,b\le2}=W\operatorname{diag}(w)W^\top$
+is invertible. The monic polynomial $p(t)=t^3+c_2t^2+c_1t+c_0$
+satisfying $\langle s^ap(s)\rangle=0$, $a=0,1,2$, therefore has
+its coefficients uniquely determined by $m_0,\ldots,m_5$.
+Since the equations say $W\operatorname{diag}(w)(p(s_i))_i=0$,
+its roots are precisely the three DC values. Any competing mixture
+with at most three components must have three distinct DC values,
+by the rank of $H$, and the same roots. Order the roots and solve
+$W w=(m_0,m_1,m_2)^\top$. For any homogeneous invariant $f$ of degree
+at most three, the data contain $\langle s^af\rangle$, $a=0,1,2$.
+A second inversion of $W$ gives $w_if(x_i)$ at each label, and division
+by $w_i$ gives the single-signal cubic data.
+
+For one label, write $z_1,z_2$ for its two positive-frequency DFT
+coefficients and put $U=z_1^2\overline z_2$, $V=z_1z_2^2$.
+The quadratic data give $|z_1|,|z_2|$. Among zero-sum cubic frequency
+words modulo five, those without a zero frequency are represented,
+up to permutations and simultaneous negation, by $(1,1,-2)$ and
+$(1,2,2)$. Thus all the cubic data are determined by the DC value,
+the two powers, $\operatorname{Re} U$ and $\operatorname{Re} V$. The powers give $|U|,|V|$.
+For $z_1z_2\ne0$ and $\operatorname{Im} U\operatorname{Im} V\ne0$, each of $U,V$ therefore
+has two possible values, interchanged by conjugation.
+
+On phases in $(\RR/2\pi\ZZ)^2$ the map to
+$(\arg U,\arg V)$ is induced by
+$\left(\begin{smallmatrix}2&-1\\1&2\end{smallmatrix}\right)$.
+Its real inverse gives a preimage of any pair of phases. Its kernel
+consists of $(\alpha,2\alpha)$ with $5\alpha=0\bmod 2\pi$.
+These are exactly the five cyclic shifts. Reflection conjugates $U,V$
+simultaneously. Consequently the four phase choices give precisely
+two dihedral orbits, represented by $(U,V)$ and $(U,\overline V)$.
+The extra orbit can also be seen directly in the rotation argument of
+\cite[\S3.3, Case I, arXiv v4]{EdidinKatz2026}. At length five the only
+positive triple summing to five is $(1,2,2)$ up to permutation. A rotation
+by $\theta$ fixes $U$ and changes $V$ to $e^{5i\theta}V$. Equality of real
+parts permits $e^{5i\theta}=1$ and $e^{5i\theta}=\overline V/V$.
+The second choice fixes $U$ while conjugating $V$, and the nonzero
+imaginary parts distinguish the two orbits. With the DC labels ordered,
+the three relative signs vary independently and give $2^3$ candidate
+mixtures.
+
+The polynomial $T(x)=\operatorname{Re}(z_1^3z_2)$ is invariant, since the total
+frequency is five and reflection conjugates the monomial. Thus
+$\langle T\rangle$ is a real linear contraction of the measured
+fourth tensor. From $UV=|z_2|^2 z_1^3z_2$, conjugating $V_i$ alone
+changes this contraction by
+\[
+ \delta_i=2w_i\,\operatorname{Im} U_i\,\operatorname{Im} V_i/|z_{2,i}|^2 .
+\]
+The seven competitors correspond to the nonempty subsets $J$ of the
+three labels. For each one the change from the true value is
+$\sum_{i\in J}\delta_i$. Multiplication by $\prod_i|z_{2,i}|^2$
+makes each of the seven differences polynomial in the real parameters.
+
+To check joint nonvanishing, take
+\[
+ a=(24+7i)/25,\qquad b=(12+5i)/13,\qquad
+ (z_{1,i},z_{2,i})=(a^2 b,\overline a b^2)
+\]
+at every label, with $s_i=10,11,12$ and $w=(1,2,4)/7$.
+Here $|a|=|b|=1$, $U_i=a^5$ and $V_i=b^5$. Direct expansion gives
+$\operatorname{Im} a^5=9653287/25^5$ and $\operatorname{Im} b^5=341525/13^5$, so every subset
+sum is positive. Replacing $b$ by $\overline b$ realizes the other
+orbit while preserving $U_i$. In the unnormalized DFT convention
+all inverse transforms on both branches are bounded below by
+$(s_i-2|z_{1,i}|-2|z_{2,i}|)/5=(s_i-4)/5>0$.
+Thus the seven nonzero conditions, the distinct DC conditions and the
+required nonzero Fourier factors define a nonempty Zariski open
+subset of the affine parameter space, dense also on the physical
+positive domain. On it only the true mixture has the measured
+quartic contraction. Finally Theorem~\ref{thm:five-ranks} supplies a
+one-dimensional real fiber through a generic point at order four.
+It contains inequivalent nearby mixtures, including after passage to
+the finite quotient. This proves minimality. Figure~\ref{fig:five-selector}
+shows the two single-signal orbits and the subset sums at the witness.
+\end{proof}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=134mm]{figures/d5_selector.pdf}
+\caption{The five-site witness of Theorem~\ref{thm:five-global}.
+Left, two positive signals at the first DC label have equal dihedral
+moments through order three. Right, changing the branch at each label in
+$J$ changes the measured quartic by $\Delta_J=\sum_{i\in J}\delta_i$.
+The spacing in units of $\delta_1$ comes from the weights $(1,2,4)/7$
+at this witness.}\label{fig:five-selector}
+\end{figure}
+
+\section{Moment preservation under odd-length folding}\label{sec:fold}
+
+Let $L=2q+1$ and write
+$\mathcal T_{L,j}=(\Sym^j\RR^L)^{D_L}$. The map of interest is
+\[
+   A_{L,j}\colon \mathcal T_{L,j}\longrightarrow\Sym^j\RR^q,\qquad
+   T\longmapsto\Pi_L^{\otimes j}T .
+\]
+Equation~\eqref{eq:pushforward-intro} identifies its value on a dihedral
+mixture moment with the projected moment of the same order. We determine
+when this operator has a linear left inverse on the entire domain.
+
+\begin{theorem}[Odd-length fold]\label{thm:odd-fold}
+Among positive odd lengths, $A_{L,3}$ is injective exactly for $L\ge7$,
+and $A_{L,4}$ is injective exactly for $L\ge11$. For $L=5,7,9$,
+respectively, the quartic ranks are $5,15,33$ and the quartic
+nullities are $5,5,2$. In each injective range all orders up to the
+stated one admit rational left inverses in time-domain orbit coordinates.
+\end{theorem}
+
+\begin{verifnote}
+The group average, mixture pushforward, Fourier restriction and frequency
+uniqueness are checked in \path{Tier1C/PMRABridge.lean} by
+\path{Tier1C.fullMoment_group_average}, \path{Tier1C.push_fullMixture},
+\path{Tier1C.push_zero_iff_cosine_hyperplane} and
+\path{Tier1C.signed_freq_unique}.
+In \path{Tier1C/PMRAOrder3And4.lean} the relevant declarations are
+\path{Tier1C.cubic_injective}, \path{Tier1C.quartic_large_injective},
+\path{Tier1C.quartic_boundary_reduction} and \path{Tier1C.quartic_injective}.
+The all-length quartic equivalence and the small quartic ranks and nullities
+are \path{Tier1C.quartic_injective_iff},
+\path{Tier1C.quartic_rank_nullity_5}, \path{Tier1C.quartic_rank_nullity_7}
+and \path{Tier1C.quartic_rank_nullity_9} in \path{Tier1C/PMRAKernels.lean}.
+\end{verifnote}
+
+\begin{proof}
+\emph{Restriction in Fourier coordinates.}
+Associate to $T$ the polynomial $p_T(t)=\langle T,t^{\otimes j}\rangle$.
+Its monomial coefficients are the symmetric tensor entries multiplied by
+their multinomial multiplicities, so the association is injective.
+The folded polynomial is $p_T(\Pi_L^\top y)$. The range of $\Pi_L^\top$
+consists precisely of the reflection-even test vectors with $t_0=0$.
+Use complex Fourier coordinates for $t$. On even vectors write
+$u_i=\widehat t_i=\widehat t_{-i}$, $0\le i\le q$. Fourier inversion at
+the omitted site gives
+\begin{equation}\label{eq:fold-hyperplane}
+       u_0=-2S,\qquad S=\sum_{i=1}^q u_i .
+\end{equation}
+
+Shift invariance allows only Fourier monomials whose frequency sum
+vanishes modulo $L$. Reflection identifies a signed frequency multiset
+with its simultaneous negative. For $j\le4$, two zero-sum words with
+the same absolute frequencies represent the same orbit under negation
+and permutation. Indeed, pair the slots of equal absolute frequency.
+After negating one whole word if necessary there are at most two slots
+with opposite signs. Subtracting the frequency sums shows that twice the
+sum over these slots vanishes modulo $L$. Since $L$ is odd, the sum
+itself vanishes. A single changed slot has frequency zero, and two
+changed slots form an opposite pair which is merely interchanged.
+Consequently restriction to even tests sends each Fourier orbit sum to
+a nonzero multiple of a distinct monomial. The remaining operation is
+the substitution \eqref{eq:fold-hyperplane}. These arguments apply over
+$\CC$ by complexification of the real linear maps.
+
+Call a multiset $I$ of indices in $\{1,\ldots,q\}$ \emph{resonant} if
+it admits signs giving sum zero modulo $L$. Write $\mathcal I_j$ for
+the resonant multisets of size $j$, $u^I$ for their monomials, and
+$|k|_L$ for the representative of $\{\pm k\}$ in $\{0,\ldots,q\}$.
+We absorb the nonzero powers of $-2$ from \eqref{eq:fold-hyperplane}
+into the coefficients.
+
+\emph{Degrees one to three.}
+The linear invariant restricts to a multiple of $S$, which is nonzero
+when $q\ge1$. The quadratic polynomial has the form
+$aS^2+\sum_i b_i u_i^2$. For $q\ge2$, the coefficient of $u_1u_2$ gives
+$2a$, and the diagonal coefficients then determine the $b_i$.
+The corresponding cubic is
+\[
+ a S^3+ S\sum_i b_i u_i^2+\sum_{I\in\mathcal I_3}c_I u^I .
+\]
+Suppose it vanishes and $q\ge3$. For each $i$ choose
+$j\notin\{i,|2i|_L\}$. The multiset $(i,i,j)$ is nonresonant, so its
+coefficient gives $3a+b_i=0$. Also $(1,1,1)$ is nonresonant since
+$L\ge7$. Its coefficient gives $a+b_1=0$, hence $a=b_i=0$ for all $i$.
+The remaining monomials are distinct, forcing all $c_I=0$.
+At $L=5$ the resonant positive triples are $(1,1,2),(1,2,2)$.
+The two pure cubes have coefficients $a+b_1,a+b_2$, and the two
+mixed cubes have independent free coefficients from these resonant
+triples. The cubic map thus has rank four on a five-dimensional domain.
+
+\emph{Quartic elimination for $q\ge13$.}
+Sorting by the number of zero frequencies gives the restricted quartic
+\begin{equation}\label{eq:fold-quartic-poly}
+ a S^4+\sum_i b_i S^2u_i^2+
+ \sum_{I\in\mathcal I_3}c_I S u^I+
+ \sum_{J\in\mathcal I_4} e_J u^J .
+\end{equation}
+Suppose this polynomial vanishes. No nonempty subset of $\{1,2,4,8\}$ can have
+signed sum zero, since its largest term exceeds the sum of the others
+and $15<L$. The coefficient of $u_1u_2u_4u_8$ therefore gives $24a=0$.
+
+Fix $i$. Choose $j\notin\{i,|2i|_L\}$ and then choose $k$ outside
+\[
+ \{i,j,|2i|_L,\ |i+j|_L,\ |i-j|_L,\ |2i+j|_L,\ |2i-j|_L\}.
+\]
+The triples inside $(i,i,j,k)$ are nonresonant. A resonance of the
+quartet would force $k=j$ if the two $i$'s had opposite signs, and
+$k=|2i\pm j|_L$ otherwise. Thus the coefficient of $u_i^2u_j u_k$ is
+$2b_i$, so $b_i=0$.
+
+For a resonant triple $I$, choose $t$ outside its original indices,
+the absolute signed sums of its pairs, and the nonzero absolute signed
+sums of its three entries. There are at most $3+6+3=12$ excluded
+values, since the full triple has at most four signed sums up to negation
+and one is zero. The quartet $I\cup\{t\}$ is nonresonant, and each triple in
+it containing $t$ is also nonresonant. In \eqref{eq:fold-quartic-poly}
+the coefficient of $u^Iu_t$ now equals $c_I$, even if $I$ has repeated
+indices, since $t$ occurs once. Hence all $c_I$ and then all $e_J$
+are zero.
+
+\emph{The eight boundary lengths.}
+For $5\le q\le12$ form an integer matrix $B_q$. Its rows are the
+nonresonant positive quartets $J$, and its columns are the empty
+multiset, the pairs $(i,i)$, and the resonant triples $I$, in that
+order. Within each group use lexicographic order on sorted indices.
+The entry at $(J,I)$ is $[u^J]S^{4-|I|}u^I$, or explicitly
+\begin{equation}\label{eq:fold-finite-matrix}
+ (B_q)_{J,I}=
+ \begin{cases}
+ (4-|I|)!\big/\displaystyle\prod_{h=1}^{q}m_h(J\setminus I)!,
+       & I\subseteq J,\\
+ 0, & \text{otherwise},
+ \end{cases}
+\end{equation}
+where inclusion counts multiplicities and $m_h$ counts occurrences
+of $h$. These rows isolate the first three groups of coefficients in
+\eqref{eq:fold-quartic-poly}. Select rows by elimination over
+$\mathbb F_{1000003}$, reading columns in order. In each column interchange
+the first available row with nonzero entry and the current pivot row,
+normalize the pivot, and eliminate below. Let $E_q$ extract the selected
+original rows in their pivot order. Evaluation of
+\eqref{eq:fold-finite-matrix} gives the following integer determinants.
+\[
+\begin{array}{l@{\quad}*{8}{r}}
+\toprule
+ L                 &   11 &  13 &     15 &     17 &     19 &     21 &     23 &     25\\
+ \midrule
+ \#\text{ columns} &   16 &  21 &     27 &     33 &     40 &     48 &     56 &     65\\
+ \det(E_q B_q)     & -2^8 & 2^9 & 2^{10} & 2^{11} & 2^{12} & 2^{13} & 2^{14} & 2^{15}\\
+\bottomrule
+\end{array}
+\]
+In particular $\operatorname{adj}(E_qB_q)E_q/\det(E_qB_q)$ is an
+explicit dyadic left inverse for each of these eight systems.
+The resonant quartet rows then recover the $e_J$ individually by
+subtraction. The script \path{scripts/generate_pmra_boundary.py} rebuilds
+the inverses over $\QQ$ and expands their rows as exact linear combinations.
+
+\emph{Small quartic kernels.}
+In \eqref{eq:fold-quartic-poly} the columns for $e_J$ form an identity
+block on the resonant rows and vanish on the others. Consequently
+$\rank A_{L,4}=|\mathcal I_4|+\rank B_q$.
+Formula~\eqref{eq:fold-finite-matrix} gives
+\[
+\begin{array}{c@{\quad}rrrrr}
+\toprule
+ L&|\mathcal I_4|&\text{size of }B_q&\rank B_q&
+                 \rank A_{L,4}&\dim\ker A_{L,4}\\
+\midrule
+ 5&5&0\times5&0&5&5\\
+ 7&12&3\times8&3&15&5\\
+ 9&23&12\times12&10&33&2\\
+\bottomrule
+\end{array}
+\]
+For $L=7$ the first three columns have determinant $-16$.
+For $L=9$ rows $5,10,12$ are identical in one-based indexing.
+On the first ten columns, rows $1,3,4,5,6,2,7,9,11,8$ have
+determinant $128$, proving the matching lower bound. At $L=1$ the
+folded space is zero while $t_0^j$ is a nonzero invariant. At $L=3$ the degree-$j$ target has dimension
+one, whereas the two invariants $(\sum_a t_a)^j$ and $\sum_a t_a^j$
+are independent for $j=3,4$. This completes the sharpness assertions.
+
+Finally choose time-domain coordinates on $\mathcal T_{L,j}$ by the
+common entry on each dihedral orbit of unordered site tuples. In these
+coordinates every row of $A_{L,j}$ adds the $2^j$ signed lifts of an
+output tuple and has integer coefficients. When the real map is
+injective it has a full-column square minor of nonzero integer
+determinant. Extracting the corresponding rows and multiplying by the
+inverse minor gives a rational left inverse.
+\end{proof}
+
+\begin{corollary}[Equality of mixture moment fibers]\label{cor:fold-fibers}
+Let $d=3$ and odd $L\ge7$, or $d=4$ and odd $L\ge11$.
+Two finite mixtures have equal projected moments through order $d$ if
+and only if they have equal full dihedral moments through that order.
+The numbers of components and their DC values may differ between the
+two mixtures. On any fixed smooth parameter chart the two cumulative
+moment maps have the same Jacobian kernel and rank at every point.
+\end{corollary}
+
+\begin{verifnote}
+For arbitrary real weights the homogeneous cubic and quartic equivalences
+are \path{Tier1C.cubic_mixture_fibers} and \path{Tier1C.quartic_mixture_fibers}
+in \path{Tier1C/PMRAOrder3And4.lean}.
+\end{verifnote}
+
+\begin{proof}
+Put $A=\bigoplus_{j=1}^{d} A_{L,j}$ and take the direct sum $B$ of
+the rational left inverses of Theorem~\ref{thm:odd-fold}. The pushforward
+identity \eqref{eq:pushforward-intro} gives $\Phi^\Pi_{\le d}
+=A\Phi^{D_L}_{\le d}$, while $BA=I$ gives the converse identity
+$\Phi^{D_L}_{\le d}=B\Phi^\Pi_{\le d}$. These identities hold
+separately for each summand of a mixture, and hence for any finite
+linear combination. Applying them to two mixtures gives both
+implications. Differentiating on the same chart gives each Jacobian
+as a left multiple of the other. Their kernels, and hence their ranks,
+coincide. In particular, coincident component means introduce no
+exception to the equivalence.
+\end{proof}
+
+\section{Positive full-spectrum mixtures with equal moments}
+\label{sec:ghosts}
+
+We call two inequivalent mixtures a \emph{ghost pair through order $d$}
+if their raw moment tensors agree in degrees $1,\ldots,d$. The following
+examples lie in special fibers. All constructions use the full dihedral
+action and the original real signal coordinates.
+
+\subsection{The half-turn at even length}
+Fix $L=2h\ge6$, let $e_j$ be the unit vector at site $j$, and set
+\begin{equation}\label{eq:half-signals}
+ a=2\mathbf 1+4e_0,\qquad b=e_1-e_{-1},\qquad
+ c=e_{h-1}-e_{h+1},\qquad x(u,v)=a+ub+vc .
+\end{equation}
+The four sites of $b,c$ are distinct. A reflection through site zero fixes
+$a$ and negates $b,c$. The half-turn $S^h$ sends $(b,c)$ to $(-c,-b)$.
+For $K$ coefficient rows $(u_j,v_j)$ compare the equal-weight mixture
+of $x(u_j,v_j)$ with its \emph{swap}, the mixture of $x(v_j,u_j)$.
+Independent reflections on the rows permit independent changes of sign
+$(u_j,v_j)\mapsto(-u_j,-v_j)$. We write $\mathbb E$ for the empirical
+mean over rows.
+
+\begin{lemma}[Anchor readout]\label{lem:half-anchor}
+For the signals in \eqref{eq:half-signals}, the dihedral tensors through
+degree $2r+1$ determine $\mathbb E[u^i v^j]$ for all even
+$i+j\le2r$.
+\end{lemma}
+
+\begin{proof}
+Subtract the known invariant vector $2\mathbf1$. All moments of the
+translated observation through any degree follow by the binomial expansion
+in tensor slots. Write the resulting signal as $Ae_0+y$ with $A=4$ and
+$y=ub+vc$. The zero-degree coefficient moment is one. Suppose the even
+coefficient moments of degrees less than $2r$ have been recovered, and
+fix $i+j=2r$, $r\ge1$. In degree $2r+1$ examine the entry with one
+probe at $0$, $i$ probes at $1$, and $j$ probes at $h+1$.
+For each shift, pair the two orientations. Each term with an odd number
+of factors from $y$ cancels, because the reflection fixes $e_0$ and
+negates $y$. Surviving terms have an odd number of anchor factors.
+Those with at least three anchors involve only the lower even coefficient
+moments, with known spatial coefficients.
+
+In a term with a single anchor, the probe taking the anchor must occur
+once. A repeated probe would also evaluate an odd factor at the anchor
+site, where $y_0=0$. If the single anchor were taken at $1$ or $h+1$,
+the other nonzero probe would have to be present, since the total nonzero
+probe multiplicity is even. These two sites differ by $h$, and
+$y_h=0$, so such a term vanishes. Thus only the probe at $0$ can take
+the anchor. It fixes the shift. Since $y_1=u$, $y_{h+1}=-v$ and
+$i+j$ is even, the two orientations contribute
+$2A(-1)^j\mathbb E[u^iv^j]$ to the unnormalized group sum. The coefficient
+is nonzero, and multiplying the observed entry by $2L$ restores that
+sum. Subtracting the known terms proves the induction.
+\end{proof}
+
+\begin{theorem}[Equal-weight half-turn pairs]\label{thm:halfturn}
+For every $K\ge2$ and every even $L\ge6$, there are equal-weight pairs
+of $K$-component mixtures of strictly positive, full-spectrum real
+algebraic signals in \eqref{eq:half-signals} that first differ at
+order $2K+1$. The phase family below has constant moments through
+order $2K-1$. Each mixture agrees with its swap also in order $2K$.
+\end{theorem}
+
+\begin{proof}
+Put $m=2K$, $\xi=u+v$, $\eta=u-v$. Swapping $u,v$ conjugates
+$z=\xi+i\eta$. Take one row at each of the points
+\[
+ z_j=e^{i(\theta+2\pi j/m)},\qquad 0\le j<K,\qquad
+ (u_j,v_j)=\tfrac12(\xi_j+\eta_j,\xi_j-\eta_j).
+\]
+Averaging over reflection completes these points by their negatives to
+the $m$ vertices of a regular polygon. For $p,q\ge0$ the vertex average
+of $z^p\bar z^q$ vanishes unless $m\mid p-q$. If $p+q<m$, the
+surviving terms have $p=q$ and are constant. Since $u,v$ are linear in
+$z,\bar z$, every term of odd-part degree less than $m$ in the tensor
+expansion of $(a+ub+vc)^{\otimes d}$ is independent of $\theta$ after
+reflection averaging. Further averaging over shifts preserves this
+property. In degree $d=m$, the only term still to compare is
+$(ub+vc)^{\otimes m}$. Applying the half-turn to $ub+vc$ gives $-(vb+uc)$.
+The tensor power is even and the full group average is unchanged by
+the half-turn. Thus the two mixtures also agree in degree $m$.
+
+The coefficient average of $\xi^{m-1}\eta$ distinguishes the pair.
+This polynomial has even total degree, so the average over the $K$
+rows equals the polygon average. In
+$\cos^{m-1}(\phi)\sin(\phi)$ the two extreme terms are
+$(e^{im\phi}-e^{-im\phi})/(i2^m)$, and the constant coefficient
+vanishes by oddness in $\phi$. All other frequencies have magnitude
+strictly between zero and $m$. Vertex averaging and then subtracting
+the conjugate average gives $2^{2-m}\sin(m\theta)$. The anchor readout
+recovers this degree-$m$ coefficient moment from the signals through
+degree $m+1$. Taking $\theta=\pi/(4K)$ makes the difference nonzero
+and all coefficients real algebraic. The mixtures are therefore
+inequivalent. Since $|u_j|,|v_j|\le1/\sqrt2$, all entries in
+\eqref{eq:half-signals} are positive. The DFT of the odd part is purely
+imaginary. The real part of the unnormalized DFT of $a$ is $4$ at nonzero
+frequencies and $2L+4$ at zero, which proves full spectrum. Varying
+the phase gives infinitely many algebraic examples, for instance by
+taking $e^{i\theta}$ on the rational unit circle and omitting the
+finitely many zeros of $\sin(m\theta)$.
+\end{proof}
+
+\subsection{The minimal field in the swap model}
+Affinely regular polygons, tight ellipsoidal designs, and ideal
+Prouhet--Tarry--Escott solutions on subgroups of the unit circle have
+established field-of-definition and rigidity theorems: Huck characterizes
+the field of definition of affinely regular polygons~\cite[Theorem~3.3]{Huck2009},
+Matsumura and Sawa prove rigidity for tight ellipsoidal
+designs~\cite[Theorem~4.4]{MatsumuraSawa2025}, and Misawa, Sawa, and
+\v{S}piranec classify ideal solutions on unit-circle
+subgroups~\cite[Theorem~2.18]{MisawaEtAl2026}. Here the rows are
+initially arbitrary in $F^2$; deriving the axis-aligned ellipse directly
+from the signal moment equations (and ruling out degenerate lines and
+hyperbolas) is the main step preceding the field and positive-realization
+analysis.
+
+\begin{theorem}[Minimal field]\label{thm:half-field}
+Fix $K\ge2$, an even $L\ge6$ and a subfield $F\subseteq\RR$.
+In the equal-weight swap model \eqref{eq:half-signals}, an inequivalent
+pair defined over $F$ with equal moments through order $2K$ exists if
+and only if $\QQ(\cos(\pi/K))\subseteq F$. The examples over the
+minimal field may be chosen strictly positive and full-spectrum, with
+first disagreement in order $2K+1$. In particular, rational pairs of
+this kind exist exactly for $K=2,3$.
+\end{theorem}
+
+\begin{proof}
+For necessity, take such a pair. The coefficients $u,v$ are obtained
+by subtracting $2$ from the signal entries at $1,h-1$, so they too
+lie in $F$. In the coordinates $\xi,\eta$ the companion rows are
+$(\xi,-\eta)$. We may replace each row by its sign class
+$\{(\xi,\eta),(-\xi,-\eta)\}$ because $R$ induces that sign change.
+If the multiset of these classes is invariant under $\eta\mapsto-\eta$,
+then the two physical mixtures are equivalent. Write
+$A_j=\xi_j^2$, $B_j=\eta_j^2$, $C_j=\xi_j\eta_j$.
+Lemma~\ref{lem:half-anchor} gives equality of all even-total-degree
+coefficient moments through $2K-2$. Those with odd powers of both
+coordinates change sign under the swap. Thus
+\begin{equation}\label{eq:half-conic}
+ \sum_{j=1}^K C_j A_j^pB_j^q=0,\qquad p,q\ge0,\quad p+q\le K-2 .
+\end{equation}
+
+First group coincident points $(A_j,B_j)$, adding their $C_j$.
+If there are $d<K$ distinct points, then for each target a product
+of $d-1$ affine linear polynomials can vanish on all the other points
+and be nonzero at the target. By \eqref{eq:half-conic} its grouped
+coefficient must vanish. At a point with $A_jB_j>0$, the two
+possible signs of $C_j$ have the same absolute value, so they occur
+equally often. These signs distinguish the two sign classes interchanged
+by the swap. At $A_jB_j=0$ the sign class is fixed. Hence the mixtures
+are equivalent in this case.
+
+Suppose now all $K$ points are distinct. If they are noncollinear, then
+for any target there are two other points whose joining line misses
+the target. Otherwise every other point would be on one line through
+the target. Multiplying the equation of that joining line by one
+linear factor for each remaining nontarget point gives a polynomial of
+degree $K-2$ isolating the target. All $C_j$ then vanish and all sign
+classes are fixed. The inequivalent case therefore requires $K$ distinct
+collinear points. Restricting \eqref{eq:half-conic} to powers of a
+linear parameter separating the points gives a $(K-1)$-by-$K$
+Vandermonde matrix. Each maximal minor is nonzero, so the nonzero
+kernel vector $(C_j)$ has no zero entries.
+
+There are two degenerate cases for the resulting conic in $\xi,\eta$.
+If $A_j$ is constant, choose the signs of the rows so that all $\xi_j$
+are the same positive number. Equation~\eqref{eq:half-conic} gives
+$\sum_j\eta_j^{2q+1}=0$ for $0\le q\le K-2$. Consequently the first
+$K$ power sums of $\{\eta_j\}$ and $\{-\eta_j\}$ agree. The even sums
+coincide and all odd exponents up to $K$ are covered (also when $K=2$).
+Indeed the elementary symmetric functions are determined successively by
+$\ell e_\ell=\sum_{j=1}^{\ell}(-1)^{j-1}e_{\ell-j}p_j$ with $e_0=1$,
+where $p_j$ is the $j$th power sum. Thus the two monic root polynomials
+coincide, giving invariance under the swap. The case of constant $B_j$ follows
+by exchanging axes, since flipping the other axis differs by an allowed
+overall sign. If the line passes through the origin, write $B_j=\lambda A_j$
+with $\lambda>0$. Then $C_j=\pm\sqrt\lambda A_j$ and
+\eqref{eq:half-conic} equates the sums of the first $K-1$ powers of
+$A_j$ in the two sign groups. Positivity requires both groups to be
+nonempty, so each has at most $K-1$ members. Pad each group with zeros
+to cardinality $K-1$. Newton's identities give equality of the padded
+multisets and hence of their positive parts. The two sign classes at
+each squared point would again occur equally often.
+
+All remaining lines have the equation $\alpha\xi^2+\beta\eta^2=1$
+with $\alpha\beta\ne0$. If $\alpha\beta<0$, exchange axes if necessary
+and rescale them to $S^2-D^2=1$. Conjugation, meaning $D\mapsto-D$,
+continues to give the swap on sign classes. Put $z=S+D\ne0$.
+Then $S-D=z^{-1}$, and $y=z^2>0$ parametrizes the sign class, since
+$S=(z+z^{-1})/2$ and $D=(z-z^{-1})/2$. The swap sends $y$ to $y^{-1}$.
+For $1\le j<K$ the powers $y^j$ have even total degree $2j$ in
+the rescaled variables, so the power sums of $y$ and $y^{-1}$ agree.
+For the elementary symmetric functions $e_j$ of the $K$ values of $y$,
+Newton's identities and the reciprocal polynomial give
+$e_j=e_{K-j}/e_K$ for $1\le j<K$. In particular $e_1,e_{K-1}>0$
+imply $e_K^2=1$ and $e_K=1$. The two monic root polynomials now
+coincide in every coefficient. Their sign classes are equivalent.
+
+It remains that $\alpha,\beta>0$. Rescale to $S^2+D^2=1$, set
+$z=S+iD$, and put $y=z^2$. This time conjugation sends $y$ to $\bar y$.
+As above the power sums of $y$ through degree $K-1$ are real.
+Thus $e_1,\ldots,e_{K-1}$ are real by Newton's identities. Since
+$|y|=1$, the complementary products also give
+$e_{K-j}=e_K\overline{e_j}$. If $e_K$ were real, the entire polynomial
+would be real and its root multiset would be fixed by conjugation.
+In the inequivalent case $e_K$ is nonreal. Taking imaginary parts gives
+$e_j=0$ for every $1\le j<K$. The roots $y$ form a rotated regular
+$K$-gon. Their square roots with both signs form a regular $2K$-gon.
+Undoing the real rescaling gives the sign-completed rows in their original
+$(\xi,\eta)$ coordinates. Their one-step rotation, conjugated by that
+rescaling, takes vertices to vertices. Two adjacent vertices form a basis
+of $F^2$, and their images have coordinates in $F$. This linear map
+thus has matrix entries in $F$. Its trace is $2\cos(\pi/K)$, proving
+necessity.
+
+For sufficiency let $\nu=\pi/K$, $\gamma=\cos\nu$,
+$\rho=1-\gamma^2$ and $F_K=\QQ(\gamma)$. On the ellipse
+$\xi^2+\rho\eta^2=1$, one step of angle $\nu$ in the coordinate
+$z=\xi+i\sqrt\rho\,\eta$ has matrix
+\[
+ B=\begin{pmatrix}\gamma&-\rho\\1&\gamma\end{pmatrix}
+\]
+over $F_K$. Start from the point
+\[
+ \xi_0=\frac{1-\rho t^2}{1+\rho t^2},\qquad
+ \eta_0=\frac{2t}{1+\rho t^2},\qquad t=\tfrac1{10},
+\]
+and take its first $K$ iterates, beginning with the zeroth. All
+coordinates belong to $F_K$. The initial angle
+$\theta=2\arctan(t\sin\nu)$ satisfies $0<\theta<\nu/2$ since
+$\arctan x\le x$ for $x\ge0$ and $\sin\nu\le\nu$.
+The reflected rows complete the regular polygon in the $z$ coordinate,
+and the row swap conjugates $z$. The root averaging and half-turn
+argument in Theorem~\ref{thm:halfturn} therefore applies. The test
+$\xi^{2K-1}\sqrt\rho\,\eta$ gives the same nonzero gap because
+$0<2K\theta<\pi$. This is a real linear combination of the recoverable
+coefficient moments, regardless of whether $\sqrt\rho$ belongs to $F_K$.
+
+Finally scale both row coefficients $u=(\xi+\eta)/2$, $v=(\xi-\eta)/2$
+by the common rational factor $1/K$. Multiplying all homogeneous
+coefficient moments of degree $b$ by $K^{-b}$ preserves the matching
+and the nonzero degree-$2K$ gap. Since
+$\sin(\pi/K)\ge2/K$ by concavity of sine on $[0,\pi/2]$,
+the rescaled coefficients have absolute value at most
+$(1+K/2)/(2K)\le1/2$. Thus \eqref{eq:half-signals} with its original
+anchor yields strict positivity and full spectrum over $F_K$.
+To determine when $F_K=\QQ$, observe that $2\cos(\pi/K)$ is an
+algebraic integer, being the sum of a root of unity and its inverse.
+A rational algebraic integer is an integer. The values at $K=2,3$ are
+$0,1$, and for $K\ge4$ the value lies strictly between $1$ and $2$.
+\end{proof}
+
+\subsection{Rational pairs at odd multiples of fifteen}
+
+There is also a family in which the cancellation at degree four comes
+from two coprime periods. Each of its odd directions occupies only
+part of the Fourier spectrum. The common even part gives every
+physical signal full spectrum.
+
+\begin{theorem}\label{thm:odd-ghost}
+Let $L=15m$ with $m$ odd and positive. There are infinitely many
+pairs of rational, strictly positive, full-spectrum mixtures with two
+components of equal weight and equal dihedral moments through order
+four. The odd folds of the two mixtures also agree through order four.
+For one pair at every such length the differences, taken left minus
+right, satisfy
+\begin{equation}\label{eq:crt-gaps}
+ \Delta (M_5^{D_L})_{0,0,0,1,2}=-\frac{336}{625L},
+ \qquad
+ \Delta\mathbb E[(Y_1+Y_2)^5]=\frac{16128}{125L}.
+\end{equation}
+For this pair at $L=15$, the minimum over label matchings of the
+mean squared componentwise orbit distance is $16/25$.
+\end{theorem}
+\begin{verifnote}
+At $L=15$, positivity, full spectrum, equality through order four,
+the first difference in \eqref{eq:crt-gaps}, and the squared matching
+distance are checked in \path{Tier1/MainTheorem.lean},
+\path{Tier1.main_l15_ghost}.
+\end{verifnote}
+
+\begin{proof}
+Define $b_j$ by repeating $(0,1,-1)$ and $c_j$ by repeating
+$(0,1,0,0,-1)$, starting at site zero. Both are odd under $R$.
+Let $a=2\mathbf1+4e_0$ and $h_j=u b_j+v c_j$. For rational $p>q>0$
+with $p^2+q^2=1$, choose $(u,v)$ uniformly from $(p,q),(-q,p)$ on
+the left and from $(p,-q),(-q,-p)$ on the right. Each row gives
+the signal $a+h$. There are infinitely many choices, for example
+$p=(1-t^2)/(1+t^2)$ and $q=2t/(1+t^2)$ for rational
+$0<t<\sqrt{2}-1$. All entries are positive since $p+q\le\sqrt{2}$.
+The DFTs of $b,c$ are purely imaginary, so the real part of each
+nonzero-frequency coefficient is 4. The DC coefficient is $2L+4$.
+All signals have a unique peak at zero. After aligning these peaks the
+only remaining pose ambiguity is simultaneous negation of $u,v$.
+The two axes are independent since they have distinct periods and zero
+means. Thus the unordered absolute $b$-coefficients recover
+$\{p,q\}$ and distinguish the family parameters.
+
+A dihedral draw consists of a uniform shift and an independent sign
+on $h$. Averaging this sign kills every odd power of $h$. At either
+side the second moments of the coefficients are
+$\mathbb E u^2=\mathbb E v^2=1/2$, $\mathbb E uv=0$. In the
+fourth coefficient tensor, changing the sign of $v$ can change only
+terms proportional to $u^3v$ or $uv^3$. A typical affected entry of
+the fourth signal tensor therefore averages three shifted copies of
+$b$ times one of $c$, or three of $c$ times one of $b$. Under a
+uniform shift $\ell$, the residues $\ell\bmod3$ and $\ell\bmod5$ are
+independent by the Chinese remainder theorem. The single factor has
+mean zero, so every such average vanishes. This proves equality
+through degree four, and \eqref{eq:pushforward-intro} transfers it to
+the folded measurements.
+
+Write $D=pq(p^2-q^2)>0$. One has
+$\Delta\mathbb E[u^3v]=D$, $\Delta\mathbb E[uv^3]=-D$, whence for any
+real $B,C$,
+\begin{equation}\label{eq:crt-quartic}
+ \Delta\mathbb E[(Bu+Cv)^4]=4D\,BC(B^2-C^2).
+\end{equation}
+Subtracting $2\mathbf1$ from each signal leaves the degree-five
+differences unchanged by the lower-order equalities. In the centered
+product at sites $(0,0,0,1,2)$, sign averaging and equality up to
+coefficient degree two leave only terms with four odd factors and one
+factor $4e_0$. Placing the latter at a repeated zero site makes an odd
+factor vanish there. For shifts $\ell=1,2$ the respective products of
+odd factors are
+\[
+ h_{-1}^3 h_1=-(u+v)^4,\qquad
+ h_{-2}^3 h_{-1}=-u^3(u+v).
+\]
+Their differences are $0,-D$, respectively, so the measured difference
+is $-4D/L$. In particular every pair is inequivalent.
+
+For the folded scalar put $J=\{-2,-1,1,2\}$. On the centered signals
+it equals $4\mathbf1_{\ell\in J}+B_\ell u+C_\ell v$, where
+$B_\ell=\sum_{j\in J} b_{j-\ell}$ and $C_\ell=\sum_{j\in J} c_{j-\ell}$.
+Negating the shift changes the signs of both coefficients and preserves
+the first term. Thus only the four-odd-factor terms can contribute to
+the fifth-order difference. For $\ell=-2,-1,1,2$ the coefficient pairs
+are $(2,0),(-2,-1),(2,1),(-2,0)$. Equation~\eqref{eq:crt-quartic}
+gives quartic differences $0,24D,24D,0$. Multiplication by
+$\binom54\,4/L$ gives $960D/L$. Restoring the common constant again
+leaves this difference unchanged. At $(p,q)=(4/5,3/5)$ the two
+expressions are precisely \eqref{eq:crt-gaps}.
+
+For the distance assertion at these coefficients, each signal has a
+unique maximum $6$ at the origin, and every other entry is at most
+$2+7/5$. Moving the peak therefore costs at least $13/5$ in Euclidean
+distance. For poses keeping it fixed the only choices on the odd part
+are the identity and negation. The same independence of the two
+periods gives $\langle b,c\rangle=0$, $\|b\|^2=10m$ and $\|c\|^2=6m$.
+For two coefficient rows the aligned squared cost is consequently
+\[
+ m\min_{\epsilon=\pm1}
+     \{10(u-\epsilon u')^2+6(v-\epsilon v')^2\}.
+\]
+With the coefficient rows in their displayed order, the squared costs form
+the matrix
+\[
+ \frac{m}{25}\begin{pmatrix}216&16\\16&360\end{pmatrix}.
+\]
+At $m=1$ each left component is at distance at least $4/5$ from either
+right orbit, and interchanging the labels attains $4/5$ for both pairs.
+\end{proof}
+
+\subsection{Unknown weights on a reflection-odd line}
+
+The squared radius on an affine line gives a scalar finite moment
+problem. Alternating interpolation weights provide the same type of
+moment matching used for discrete mixing measures
+in~\cite{WuYang2020}.
+
+\begin{theorem}\label{thm:weighted-line}
+Fix $a,b\in\RR^L$ with $Ra=a$, $Rb=-b$, and $b\ne0$. Among
+probability mixtures supported on at most $K\ge1$ signals $a+rb$,
+$r>0$, the least order determining all radii and weights after merging
+equal radii is $4K-2$. For every $L\ge3$ the lower bound is attained
+by two mixtures of positive integer, full-spectrum signals with rational
+positive weights. Consequently $4K-2$ is a worst-case lower bound on
+the order required in the unrestricted dihedral model with unknown
+weights.
+\end{theorem}
+\begin{proof}
+Reflection gives $\langle a,b\rangle=-\langle a,b\rangle=0$.
+With $s=r^2$ the contraction of $M_{2j}^{D_L}$ against $j$ copies
+of the Euclidean metric is
+\[
+ \mathbb E\|a+rb\|^{2j}=\mathbb E(\|a\|^2+s\|b\|^2)^j .
+\]
+The coefficient of $\mathbb E s^j$ is $\|b\|^{2j}>0$. Starting with
+mass one, substitution in increasing order of $j$ thus recovers
+$\mathbb E s^j$ through $j=2K-1$ from orders through $4K-2$. A
+difference of two admissible measures is supported on at most $2K$
+distinct nodes. If there are $h$ such nodes, the equalities of scalar
+moments of degrees $0,\ldots,h-1$ form a square Vandermonde system
+for their signed masses. The determinant is nonzero, so every signed
+mass vanishes. Since the radii are positive this recovers the radius
+measure as well.
+
+For sharpness choose $0<r_1<\cdots<r_{2K}$, put $s_i=r_i^2$, and let
+\[
+ \lambda_i=\frac{1}{\prod_{j\ne i}(s_i-s_j)},\qquad
+ c_+=\sum_{\lambda_i>0}\lambda_i.
+\]
+The signs alternate with $i$. Comparing the leading coefficients of
+the Lagrange interpolants to $t^j$ on these nodes gives
+\[
+ \sum_i\lambda_i s_i^j=
+ \begin{cases}
+  0 & 0\le j\le2K-2,\\
+  1 & j=2K-1 .
+ \end{cases}
+\]
+The positive and negative parts divided by $c_+$ are therefore
+probability measures, each on $K$ nodes. At each shift pair the two
+reflection choices. In the degree-$d$ tensor expansion of $a+rb$
+this retains only even powers $r^{2j}$, $2j\le d$. All terms cancel
+between the two mixtures through degree $4K-3$. At $d=4K-2$ the
+difference is
+\[
+ \frac1{c_+|D_L|}\sum_{g\in D_L}(gb)^{\otimes d}.
+\]
+The contraction summing the diagonal entries equals
+$c_+^{-1}\sum_i b_i^d>0$, since $d$ is even and $b\ne0$.
+Distinct radii also have distinct Euclidean norms, so the disjoint
+supports remain disjoint under the group action.
+
+For the integer realization take $r_i=i$,
+$b=e_1-e_{-1}$ and $a=(2K+1)\mathbf1+(4K+4)e_0$.
+At $L\ge3$ the two sites of $b$ are distinct.
+Each signal has minimum at least $1$, and its nonzero-frequency DFT
+coefficients have real part $4K+4$. The positive DC follows from
+positivity of the signal. All squared radii and hence all weights are
+rational. Keeping the unique peak fixed, two signals with radii $r,s$
+have minimum orbit distance $\sqrt{2}|r-s|$ over the two allowed poses.
+Moving the peak instead gives differences of at least $4K+4-2K$ at
+each of two sites. Thus the nearest distance between the two supports
+is $\sqrt{2}$, attained at consecutive radii.
+\end{proof}
+
+\section{Machine-checked results and reproducibility}\label{sec:verification}
+
+The accompanying Lean~4 project has three libraries. \path{Tier1} treats
+the five-site rank and branch calculations and the length-fifteen pair.
+\path{Tier1B} treats the six-site rank, the real rectangle, and bandlimited
+transfer. \path{Tier1C} implements the odd fold as a linear map on symmetric
+invariant tensors. Table~\ref{tab:verification} lists the files used by
+the formal parts of the main results. The verification notes next to the
+statements give the fully qualified names of the declarations.
+
+\begin{table}[tb]
+\caption{Formal parts of the main results. Paths are relative to the root
+of the supplementary Lean project.}\label{tab:verification}
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.48\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Result and scope of the Lean statement & Source file\\
+\midrule
+Proposition~\ref{prop:circle-fiber}, the real rectangle
+ & \path{Tier1B/O2RealFiber.lean}\\
+Lemma~\ref{lem:no-alias} and Theorem~\ref{thm:bandlimited}, transfer and ranks
+ & \path{Tier1B/BandlimitTransfer.lean}\\
+Theorems~\ref{thm:gram-four} and~\ref{thm:five-ranks}, five-site ranks
+ & \path{Tier1/MainTheorem.lean}, \path{Tier1/RankLowerBounds.lean}\\
+Theorem~\ref{thm:gram-four}, six-site rank
+ & \path{Tier1B/D6K4Rank.lean}\\
+Theorem~\ref{thm:five-global}, measured scalar and branch witnesses
+ & \path{Tier1/FourierReadout.lean}, \path{Tier1/Branches.lean}, \path{Tier1/MainTheorem.lean}\\
+Theorem~\ref{thm:odd-fold}, pushforward, injectivity and quartic kernels
+ & \path{Tier1C/PMRABridge.lean}, \path{Tier1C/PMRAOrder3And4.lean}, \path{Tier1C/PMRAKernels.lean}\\
+Corollary~\ref{cor:fold-fibers}, homogeneous mixture fibers
+ & \path{Tier1C/PMRAOrder3And4.lean}\\
+Theorem~\ref{thm:odd-ghost}, length-fifteen dihedral witness and first gap in~\eqref{eq:crt-gaps}
+ & \path{Tier1/MainTheorem.lean}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two types of exact matrix certificate occur. For an integer Jacobian
+minor $J$, a matrix $U$ with $(J\bmod p)U=I$ proves
+$\det J\not\equiv0\pmod p$ and hence $\det J\ne0$ over $\QQ$ and
+$\RR$. Nonzero column rescalings account for the passage from a
+rational Jacobian to its integer minor. In the Lean modular-inverse
+certificates (five-site, six-site, three-harmonic, and small-length
+quartic fold ranks), the calculation uses $p=101$. The
+minor residues reported in the rank tables use $p=1\,000\,003$.
+In the eight boundary systems of Theorem~\ref{thm:odd-fold}, the
+inverse is computed over $\QQ$. Its denominators are powers of two.
+Clearing them gives an integer identity for each recovered coefficient.
+In both cases the kernel checks the matrix identity on the stated
+coordinates.
+
+The regular real fiber dimension in Proposition~\ref{prop:fiber-dimension},
+the three-dimensional tomographic transfer in Proposition~\ref{prop:chiral-tomographic},
+the two-harmonic rank for arbitrary $K$, the three-dimensional single-shell
+formula in Proposition~\ref{prop:so3-quadrupole}, the exhaustion of the four
+Gram cases, the cubic capacity table, and generic global recovery at
+five sites have proofs in the text (with \path{scripts/verify_so3_lowres.py}
+recomputing the invariant series and exact rational Jacobian ranks for
+Proposition~\ref{prop:so3-quadrupole} and Remark~\ref{rem:so3-multishell}). The all-length half-turn construction,
+its field-of-definition theorem, the odd-length family, and the sharp
+order on a known line are likewise proved in Section~\ref{sec:ghosts}.
+The symbolic tests there evaluate finite instances of the constructions.
+The universal quantifiers follow from the proofs.
+
+\subsection*{Code and data availability}
+The Lean project, certificate generators, rank data, and verification
+results are available at
+\begin{center}
+  \url{https://github.com/PengbiaoXuEPFL/heterogeneous-mra-moment-fibers}
+\end{center}
+The arXiv source package also includes \path{anc/reproducibility.zip},
+which contains the project and an index of the audited declarations.
+With Elan and
+Python available, install the packages in \path{requirements.txt} and
+run \texttt{bash verify\_all.sh} from the extracted project root;
+\path{scripts/check_paper_tables.py} additionally recomputes every entry
+of the orbit-count and boundary-determinant arrays in Theorems~\ref{thm:gram-four}
+and~\ref{thm:odd-fold} against the \LaTeX{} source. The
+script \path{verify_all.sh} regenerates and checks the finite certificates, compares the
+rank scans with their recorded values, builds the three libraries and
+prints the axiom dependencies of the audited declarations. The project
+pins Lean~4.27.0 and Mathlib~v4.27.0. The run used Python~3.12.8,
+SymPy~1.14.0 and NumPy~2.4.2. The audits cover 131, 132 and 92
+declarations in the three libraries, respectively. The union of their
+axiom dependencies is \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}.
+
+\subsection*{Disclosure of AI assistance}
+The author formulated the research questions and directed the
+investigation. The author used large language models to assist with
+exploratory computations, the implementation of the Lean~4 formalization,
+and drafting the manuscript. The author independently reviewed all
+mathematical statements, proofs, code, and references and takes full
+responsibility for the manuscript.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

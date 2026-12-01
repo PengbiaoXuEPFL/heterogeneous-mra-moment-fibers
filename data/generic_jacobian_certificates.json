@@ -1,0 +1,1529 @@
+{
+  "signals": [
+    [
+      4,
+      5,
+      1,
+      6,
+      5,
+      1,
+      3,
+      5,
+      2,
+      2,
+      1,
+      3,
+      7,
+      2,
+      7,
+      5,
+      3,
+      6,
+      2,
+      7,
+      1,
+      4,
+      3,
+      4
+    ],
+    [
+      1,
+      3,
+      7,
+      1,
+      2,
+      1,
+      4,
+      3,
+      1,
+      3,
+      2,
+      3,
+      3,
+      5,
+      5,
+      4,
+      3,
+      1,
+      5,
+      5,
+      5,
+      5,
+      2,
+      3
+    ],
+    [
+      5,
+      1,
+      1,
+      6,
+      6,
+      7,
+      2,
+      7,
+      5,
+      5,
+      7,
+      5,
+      6,
+      6,
+      7,
+      1,
+      1,
+      1,
+      3,
+      7,
+      2,
+      7,
+      5,
+      4
+    ]
+  ],
+  "point_convention": "Use the first K rows truncated to the first L entries.",
+  "basis": "Sum distinct orbit monomials, ascending degree then lexicographic canonical index tuple.",
+  "columns": "All K*L signal coordinates, then K-1 independent mixture weights.",
+  "integer_minor": "Signal columns divided by their component weight; indices ascending and zero-based.",
+  "cases": [
+    {
+      "L": 5,
+      "K": 2,
+      "weights": [
+        "1/3",
+        "2/3"
+      ],
+      "parameters": 11,
+      "first_full_degree": 4,
+      "levels": [
+        {
+          "degree": 1,
+          "coordinates": 1,
+          "Q_rank": 1,
+          "rows_zero_based": [
+            0
+          ],
+          "cols_zero_based": [
+            0
+          ],
+          "integer_minor": "1",
+          "integer_minor_mod_101": 1,
+          "orbit_sum_Jacobian_minor_Q": "1/3"
+        },
+        {
+          "degree": 2,
+          "coordinates": 4,
+          "Q_rank": 4,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "integer_minor": "196",
+          "integer_minor_mod_101": 95,
+          "orbit_sum_Jacobian_minor_Q": "392/81"
+        },
+        {
+          "degree": 3,
+          "coordinates": 9,
+          "Q_rank": 9,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10
+          ],
+          "integer_minor": "1176490000",
+          "integer_minor_mod_101": 85,
+          "orbit_sum_Jacobian_minor_Q": "9411920000/6561"
+        },
+        {
+          "degree": 4,
+          "coordinates": 19,
+          "Q_rank": 11,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "integer_minor": "-9615970425600",
+          "integer_minor_mod_101": 77,
+          "orbit_sum_Jacobian_minor_Q": "-11396705689600/2187"
+        }
+      ]
+    },
+    {
+      "L": 5,
+      "K": 3,
+      "weights": [
+        "1/6",
+        "1/3",
+        "1/2"
+      ],
+      "parameters": 17,
+      "first_full_degree": 5,
+      "levels": [
+        {
+          "degree": 1,
+          "coordinates": 1,
+          "Q_rank": 1,
+          "rows_zero_based": [
+            0
+          ],
+          "cols_zero_based": [
+            0
+          ],
+          "integer_minor": "1",
+          "integer_minor_mod_101": 1,
+          "orbit_sum_Jacobian_minor_Q": "1/6"
+        },
+        {
+          "degree": 2,
+          "coordinates": 4,
+          "Q_rank": 4,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "integer_minor": "196",
+          "integer_minor_mod_101": 95,
+          "orbit_sum_Jacobian_minor_Q": "49/162"
+        },
+        {
+          "degree": 3,
+          "coordinates": 9,
+          "Q_rank": 9,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            10
+          ],
+          "integer_minor": "205800000",
+          "integer_minor_mod_101": 77,
+          "orbit_sum_Jacobian_minor_Q": "1071875/2187"
+        },
+        {
+          "degree": 4,
+          "coordinates": 19,
+          "Q_rank": 16,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "integer_minor": "99640070479872000000",
+          "integer_minor_mod_101": 14,
+          "orbit_sum_Jacobian_minor_Q": "44492344000000/27"
+        },
+        {
+          "degree": 5,
+          "coordinates": 35,
+          "Q_rank": 17,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            19
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "integer_minor": "80074404880943616000000",
+          "integer_minor_mod_101": 17,
+          "orbit_sum_Jacobian_minor_Q": "965403222426500000/729"
+        }
+      ]
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "weights": [
+        "1/3",
+        "2/3"
+      ],
+      "parameters": 13,
+      "first_full_degree": 4,
+      "levels": [
+        {
+          "degree": 1,
+          "coordinates": 1,
+          "Q_rank": 1,
+          "rows_zero_based": [
+            0
+          ],
+          "cols_zero_based": [
+            0
+          ],
+          "integer_minor": "1",
+          "integer_minor_mod_101": 1,
+          "orbit_sum_Jacobian_minor_Q": "1/3"
+        },
+        {
+          "degree": 2,
+          "coordinates": 5,
+          "Q_rank": 5,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            6
+          ],
+          "integer_minor": "224",
+          "integer_minor_mod_101": 22,
+          "orbit_sum_Jacobian_minor_Q": "448/243"
+        },
+        {
+          "degree": 3,
+          "coordinates": 12,
+          "Q_rank": 12,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12
+          ],
+          "integer_minor": "-56923292160",
+          "integer_minor_mod_101": 93,
+          "orbit_sum_Jacobian_minor_Q": "-67464642560/6561"
+        },
+        {
+          "degree": 4,
+          "coordinates": 28,
+          "Q_rank": 13,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "integer_minor": "9563113082880",
+          "integer_minor_mod_101": 31,
+          "orbit_sum_Jacobian_minor_Q": "7556039966720/6561"
+        }
+      ]
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "weights": [
+        "1/6",
+        "1/3",
+        "1/2"
+      ],
+      "parameters": 20,
+      "first_full_degree": 4,
+      "levels": [
+        {
+          "degree": 1,
+          "coordinates": 1,
+          "Q_rank": 1,
+          "rows_zero_based": [
+            0
+          ],
+          "cols_zero_based": [
+            0
+          ],
+          "integer_minor": "1",
+          "integer_minor_mod_101": 1,
+          "orbit_sum_Jacobian_minor_Q": "1/6"
+        },
+        {
+          "degree": 2,
+          "coordinates": 5,
+          "Q_rank": 5,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            6
+          ],
+          "integer_minor": "224",
+          "integer_minor_mod_101": 22,
+          "orbit_sum_Jacobian_minor_Q": "14/243"
+        },
+        {
+          "degree": 3,
+          "coordinates": 12,
+          "Q_rank": 12,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12
+          ],
+          "integer_minor": "43812679680",
+          "integer_minor_mod_101": 73,
+          "orbit_sum_Jacobian_minor_Q": "4225760/2187"
+        },
+        {
+          "degree": 4,
+          "coordinates": 28,
+          "Q_rank": 20,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "integer_minor": "-23749443059497692828997386240",
+          "integer_minor_mod_101": 68,
+          "orbit_sum_Jacobian_minor_Q": "-23860921283735304170080/2187"
+        }
+      ]
+    },
+    {
+      "L": 7,
+      "K": 2,
+      "weights": [
+        "1/3",
+        "2/3"
+      ],
+      "parameters": 15,
+      "first_full_degree": 4,
+      "levels": [
+        {
+          "degree": 1,
+          "coordinates": 1,
+          "Q_rank": 1,
+          "rows_zero_based": [
+            0
+          ],
+          "cols_zero_based": [
+            0
+          ],
+          "integer_minor": "1",
+          "integer_minor_mod_101": 1,
+          "orbit_sum_Jacobian_minor_Q": "1/3"
+        },
+        {
+          "degree": 2,
+          "coordinates": 5,
+          "Q_rank": 5,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            7
+          ],
+          "integer_minor": "624",
+          "integer_minor_mod_101": 18,
+          "orbit_sum_Jacobian_minor_Q": "416/81"
+        },
+        {
+          "degree": 3,
+          "coordinates": 13,
+          "Q_rank": 13,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            14
+          ],
+          "integer_minor": "4376667230208",
+          "integer_minor_mod_101": 96,
+          "orbit_sum_Jacobian_minor_Q": "64039026688/243"
+        },
+        {
+          "degree": 4,
+          "coordinates": 33,
+          "Q_rank": 15,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "integer_minor": "114235630454439936",
+          "integer_minor_mod_101": 73,
+          "orbit_sum_Jacobian_minor_Q": "742882726117376/243"
+        }
+      ]
+    },
+    {
+      "L": 7,
+      "K": 3,
+      "weights": [
+        "1/6",
+        "1/3",
+        "1/2"
+      ],
+      "parameters": 23,
+      "first_full_degree": 4,
+      "levels": [
+        {
+          "degree": 1,
+          "coordinates": 1,
+          "Q_rank": 1,
+          "rows_zero_based": [
+            0
+          ],
+          "cols_zero_based": [
+            0
+          ],
+          "integer_minor": "1",
+          "integer_minor_mod_101": 1,
+          "orbit_sum_Jacobian_minor_Q": "1/6"
+        },
+        {
+          "degree": 2,
+          "coordinates": 5,
+          "Q_rank": 5,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            7
+          ],
+          "integer_minor": "624",
+          "integer_minor_mod_101": 18,
+          "orbit_sum_Jacobian_minor_Q": "13/81"
+        },
+        {
+          "degree": 3,
+          "coordinates": 13,
+          "Q_rank": 13,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            14
+          ],
+          "integer_minor": "-3282500422656",
+          "integer_minor_mod_101": 29,
+          "orbit_sum_Jacobian_minor_Q": "-1954316/81"
+        },
+        {
+          "degree": 4,
+          "coordinates": 33,
+          "Q_rank": 23,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "integer_minor": "444438493643940152391780924736290816",
+          "integer_minor_mod_101": 32,
+          "orbit_sum_Jacobian_minor_Q": "17014352112509522265488963/3"
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "K": 2,
+      "weights": [
+        "1/3",
+        "2/3"
+      ],
+      "parameters": 17,
+      "first_full_degree": 4,
+      "levels": [
+        {
+          "degree": 1,
+          "coordinates": 1,
+          "Q_rank": 1,
+          "rows_zero_based": [
+            0
+          ],
+          "cols_zero_based": [
+            0
+          ],
+          "integer_minor": "1",
+          "integer_minor_mod_101": 1,
+          "orbit_sum_Jacobian_minor_Q": "1/3"
+        },
+        {
+          "degree": 2,
+          "coordinates": 6,
+          "Q_rank": 6,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            8
+          ],
+          "integer_minor": "-1280",
+          "integer_minor_mod_101": 33,
+          "orbit_sum_Jacobian_minor_Q": "-2560/729"
+        },
+        {
+          "degree": 3,
+          "coordinates": 16,
+          "Q_rank": 16,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16
+          ],
+          "integer_minor": "15771119910912000",
+          "integer_minor_mod_101": 63,
+          "orbit_sum_Jacobian_minor_Q": "74766790688768000/531441"
+        },
+        {
+          "degree": 4,
+          "coordinates": 45,
+          "Q_rank": 17,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "integer_minor": "8253676448435404800",
+          "integer_minor_mod_101": 54,
+          "orbit_sum_Jacobian_minor_Q": "26085693466660044800/531441"
+        }
+      ]
+    },
+    {
+      "L": 8,
+      "K": 3,
+      "weights": [
+        "1/6",
+        "1/3",
+        "1/2"
+      ],
+      "parameters": 26,
+      "first_full_degree": 4,
+      "levels": [
+        {
+          "degree": 1,
+          "coordinates": 1,
+          "Q_rank": 1,
+          "rows_zero_based": [
+            0
+          ],
+          "cols_zero_based": [
+            0
+          ],
+          "integer_minor": "1",
+          "integer_minor_mod_101": 1,
+          "orbit_sum_Jacobian_minor_Q": "1/6"
+        },
+        {
+          "degree": 2,
+          "coordinates": 6,
+          "Q_rank": 6,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            8
+          ],
+          "integer_minor": "-1280",
+          "integer_minor_mod_101": 33,
+          "orbit_sum_Jacobian_minor_Q": "-40/729"
+        },
+        {
+          "degree": 3,
+          "coordinates": 16,
+          "Q_rank": 16,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16
+          ],
+          "integer_minor": "-12013157744640000",
+          "integer_minor_mod_101": 25,
+          "orbit_sum_Jacobian_minor_Q": "-289669120000/177147"
+        },
+        {
+          "degree": 4,
+          "coordinates": 45,
+          "Q_rank": 26,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25
+          ],
+          "integer_minor": "-103328549270956937252662906651768406016",
+          "integer_minor_mod_101": 70,
+          "orbit_sum_Jacobian_minor_Q": "-25953391563122140955710807555843/708588"
+        }
+      ]
+    },
+    {
+      "L": 10,
+      "K": 2,
+      "weights": [
+        "1/3",
+        "2/3"
+      ],
+      "parameters": 21,
+      "first_full_degree": 3,
+      "levels": [
+        {
+          "degree": 1,
+          "coordinates": 1,
+          "Q_rank": 1,
+          "rows_zero_based": [
+            0
+          ],
+          "cols_zero_based": [
+            0
+          ],
+          "integer_minor": "1",
+          "integer_minor_mod_101": 1,
+          "orbit_sum_Jacobian_minor_Q": "1/3"
+        },
+        {
+          "degree": 2,
+          "coordinates": 7,
+          "Q_rank": 7,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            10
+          ],
+          "integer_minor": "576",
+          "integer_minor_mod_101": 71,
+          "orbit_sum_Jacobian_minor_Q": "128/243"
+        },
+        {
+          "degree": 3,
+          "coordinates": 21,
+          "Q_rank": 21,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "integer_minor": "-23101966904306171904",
+          "integer_minor_mod_101": 17,
+          "orbit_sum_Jacobian_minor_Q": "-97351498395100905472/14348907"
+        }
+      ]
+    },
+    {
+      "L": 24,
+      "K": 3,
+      "weights": [
+        "1/6",
+        "1/3",
+        "1/2"
+      ],
+      "parameters": 74,
+      "first_full_degree": 3,
+      "levels": [
+        {
+          "degree": 1,
+          "coordinates": 1,
+          "Q_rank": 1,
+          "rows_zero_based": [
+            0
+          ],
+          "cols_zero_based": [
+            0
+          ],
+          "integer_minor": "1",
+          "integer_minor_mod_101": 1,
+          "orbit_sum_Jacobian_minor_Q": "1/6"
+        },
+        {
+          "degree": 2,
+          "coordinates": 14,
+          "Q_rank": 14,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            24
+          ],
+          "integer_minor": "94985415360",
+          "integer_minor_mod_101": 3,
+          "orbit_sum_Jacobian_minor_Q": "164905235/68024448"
+        },
+        {
+          "degree": 3,
+          "coordinates": 75,
+          "Q_rank": 74,
+          "rows_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            74
+          ],
+          "cols_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73
+          ],
+          "integer_minor": "93917555471106393157834824291757959630639430377720550310835701738613697523833583554549680376545403756669626753220608",
+          "integer_minor_mod_101": 81,
+          "orbit_sum_Jacobian_minor_Q": "146298317322053019931504264005841700319979635210710544093694076981344891056398332802791086130543941469/34974584955819144511488"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+Theorem 4.1: dihedral orbit counts through degree four
+L= 5  N=19
+L= 6  N=28
+L= 7  N=33
+L= 8  N=45
+L= 9  N=53
+L=10  N=68
+L=11  N=79
+L=12  N=99
+L=13  N=113
+L=14  N=137
+L=15  N=156
+L=16  N=185
+L=17  N=208
+L=18  N=243
+L=19  N=271
+L=20  N=312
+L=21  N=346
+L=22  N=393
+
+Theorem 5.1: integer determinants of the selected boundary minors
+L=11  columns=16  det=-256
+L=13  columns=21  det=512
+L=15  columns=27  det=1024
+L=17  columns=33  det=2048
+L=19  columns=40  det=4096
+L=21  columns=48  det=8192
+L=23  columns=56  det=16384
+L=25  columns=65  det=32768
+
+All 18 orbit counts and eight boundary minors agree with the manuscript.

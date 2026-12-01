@@ -1,0 +1,7 @@
+verification/PrintAxioms.lean: 131 declarations
+verification/PrintAxiomsTier1B.lean: 132 declarations
+verification/PrintAxiomsTier1C.lean: 92 declarations
+355 declarations checked. Axioms and dependent declaration counts:
+  Classical.choice: 343
+  Quot.sound: 349
+  propext: 355

@@ -1,0 +1,4 @@
+# Versions used by the symbolic and certificate checks with CPython 3.12.8
+sympy==1.14.0
+mpmath==1.3.0
+numpy==2.4.2

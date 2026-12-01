@@ -1,0 +1,68 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{BalanovBendoryEdidin2026}
+Amnon Balanov, Tamir Bendory, and Dan Edidin, \emph{Group-invariant moments
+  under tomographic projections}, arXiv:2604.08330, 2026.
+
+\bibitem{BalanovEtAl2026}
+Amnon Balanov, Josh Katz, Tamir Bendory, and Dan Edidin, \emph{Projected
+  multi-reference alignment}, arXiv:2605.25533v1, 2026.
+
+\bibitem{BandeiraEtAl2023}
+Afonso~S. Bandeira, Ben Blum-Smith, Joe Kileel, Jonathan Niles-Weed, Amelia
+  Perry, and Alexander~S. Wein, \emph{Estimation under group actions:
+  Recovering orbits from invariants}, Applied and Computational Harmonic
+  Analysis \textbf{66} (2023), 236--319.
+
+\bibitem{BendoryEtAl2022}
+Tamir Bendory, Dan Edidin, William Leeb, and Nir Sharon, \emph{Dihedral
+  multi-reference alignment}, IEEE Transactions on Information Theory
+  \textbf{68} (2022), no.~5, 3489--3499.
+
+\bibitem{BoumalEtAl2018}
+Nicolas Boumal, Tamir Bendory, Roy~R. Lederman, and Amit Singer,
+  \emph{Heterogeneous multireference alignment: A single pass approach}, 2018
+  52nd Annual Conference on Information Sciences and Systems (CISS), IEEE,
+  2018, pp.~1--6.
+
+\bibitem{CurtoFialkowMoeller2008}
+Ra{\'u}l~E. Curto, Lawrence~A. Fialkow, and H.~Michael M{\"o}ller, \emph{The
+  extremal truncated moment problem}, Integral Equations and Operator Theory
+  \textbf{60} (2008), 177--200.
+
+\bibitem{EdidinKatz2026}
+Dan Edidin and Josh Katz, \emph{The reflection-invariant bispectrum: Signal
+  recovery in the dihedral model}, Journal of Fourier Analysis and Applications
+  \textbf{32} (2026), Article~1, Preprint version arXiv:2408.09599v4.
+
+\bibitem{Huck2009}
+Christian Huck, \emph{A note on affinely regular polygons}, European Journal of
+  Combinatorics \textbf{30} (2009), 387--395.
+
+\bibitem{MatsumuraSawa2025}
+Hideki Matsumura and Masanori Sawa, \emph{Ellipsoidal designs and the
+  {Prouhet--Tarry--Escott} problem}, The Ramanujan Journal \textbf{68} (2025),
+  Article~96.
+
+\bibitem{MisawaEtAl2026}
+Ryutaro Misawa, Masanori Sawa, and Filip {\v S}piranec, \emph{Rational designs
+  and {Prouhet--Tarry--Escott} problems}, arXiv:2611.25516v1, 2026.
+
+\bibitem{WeichtWein2026}
+Tait Weicht and Alexander~S. Wein, \emph{Beyond frequency marching: Orbit
+  recovery in dihedral and projected multireference alignment},
+  arXiv:2606.11701v1, 2026.
+
+\bibitem{WuYang2020}
+Yihong Wu and Pengkun Yang, \emph{Optimal estimation of {Gaussian} mixtures via
+  denoised method of moments}, The Annals of Statistics \textbf{48} (2020),
+  no.~4, 1981--2007.
+
+\end{thebibliography}
